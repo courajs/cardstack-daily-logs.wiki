@@ -2,6 +2,7 @@
 `ember s` runs the hub in a container for a stock, minimal cardstack app. But we can skip code generation for now.
 
 ## Workday summary
+Not a lot of progress today. I just dug into some docker capabilities, and hub/index.js. I added some simple proxy middleware to forward requests to the hub, but `ember serve` isn't working yet.
 
 ## Working notes
 Ok. We have the hub running in a container, talking to elasticsearch, functioning normally.
