@@ -5,7 +5,16 @@
 
 ## Working notes
 Ok - we just want `ember serve` to proxy requests to an already-running hub. This will require us to pull out the code generation stuff.
+
 Hmm, `koa-proxy` is actually pretty old. The docs show outdated example code that doesn't work with the current koa version, and it uses a generators instead of async functions. I should revisit and find a better option later, but it works for now.
+
+Ok, I've got a proxy function to return from the `serverMiddleware hook`. Thing is, we never even get there because the broccoli build hangs (as expected). Time to pull out the broccoli connector.
+
+Oh, the server doesn't seem to stop correctly. When I ctrl-c, I get a "cleaning up..." message, but it never terminates. I don't get my shell back, and spamming ctrl-c doesn't do anything. I'll tag it and debug later, because I'd like to know what's up with that. I tagged both the basic app and the hub with a `server-hangs` tag, so I can revisit later.
+
+I noticed `postBuild` and `buildError` hooks trying to talk to the broccoli connector. Maybe some hook like that is failing, because we're not really starting the server so the connector has nothing to connect to?
+
+
 
 ### Running hub manually
 - `docker build -t cardstack-app .`
