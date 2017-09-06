@@ -1,10 +1,8 @@
-# CardStack Progress
-
-## Overall status
+# Overall status
 I'm working on pulling in docker to the CardStack hub. First, just to improve the developer experience, then to add a microservice feature type.
 
-## Today's log (9/5/2017)
-### Short-term goal
+# Today's log (9/5/2017)
+## Short-term goal
 `ember s` runs the hub in a container for a stock, minimal cardstack app. But we can skip code generation for now.
 
 ## Workday summary
@@ -55,8 +53,8 @@ Included seems to run once(ish). The broccoli tree is only created once, althoug
 - What do I have to do about `ELASTICSEARCH_PREFIX`?
 
 
-## [[Random things to revisit]]
+# [[Random things to revisit]]
 
-## Past logs
+# Past logs
 - [[Monday|September 4th, 2017]]
 - [[Sunday|September 3rd, 2017]]
