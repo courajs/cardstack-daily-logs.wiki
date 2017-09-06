@@ -1,3 +1,4 @@
+- What do I have to do about `ELASTICSEARCH_PREFIX`?
 - How should we dockerignore node_modules correctly?
 - The default 10 page size always throws me, I think my seeds aren't loaded or something
 - `docker run -e CARDSTACK_SESSIONS_KEY=D8fAVnWhfkhGCQMGPs6iwewA4uJxFvuUzmZI+GXuvFs= cardstack-app` doesn't respect ctrl-c. Do I just need a -t flag for docker run or something? Yes. Needs -it. -i only doesn't do anything, -t only detaches the container, but it keeps running in the background. Only for the hub though ?!? `docker run cardstack/elasticsearch` terminates just fine without.
