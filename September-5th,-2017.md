@@ -43,6 +43,7 @@ Build hooks can't resolve until hub does its first codegen build.
 `serverMiddleware` doesn't run until after that?
 Included seems to run once(ish). The broccoli tree is only created once, although subtrees may invalidate and re-run, the actual broccoli tree instances are only created once. That's why you have to re-start the server when you add & remove deps. But, included may run multiple times if the same plugin is specified by multiple modules. It might be the same function from the same code file if the dep got hoisted, or completely different versions. I guess we still want to do all that.
 
+We talked about maybe sidestepping the `serverMiddleware` hook and having the ember app talk directly to the hub host & port - but for now I'm just going to return some proxy middleware from the hook. I found the lovely-looking [`koa-proxy`](https://github.com/popomore/koa-proxy) package.
 
 
 ## Random thoughts
