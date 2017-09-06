@@ -56,5 +56,5 @@ Included seems to run once(ish). The broccoli tree is only created once, althoug
 # [[Random things to revisit]]
 
 # Past logs
-- [[Monday the 4th|September 4th, 2017]]
-- [[Sunday the 3rd|September 3rd, 2017]]
+- [[Monday 9/4|September 4th, 2017]]
+- [[Sunday 9/3|September 3rd, 2017]]
