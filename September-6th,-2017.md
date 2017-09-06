@@ -10,6 +10,7 @@ Hmm, `koa-proxy` is actually pretty old. The docs show outdated example code tha
 
 Ok, I've got a proxy function to return from the `serverMiddleware hook`. Thing is, we never even get there because the broccoli build hangs (as expected). Time to pull out the broccoli connector.
 
+### Removing broccoli-connector
 Oh, the server doesn't seem to stop correctly. When I ctrl-c, I get a "cleaning up..." message, but it never terminates. I don't get my shell back, and spamming ctrl-c doesn't do anything. I'll tag it and debug later, because I'd like to know what's up with that. I tagged both the basic app and the hub with a `server-hangs` tag, so I can revisit later.
 
 I noticed `postBuild` and `buildError` hooks trying to talk to the broccoli connector. Maybe some hook like that is failing, because we're not really starting the server so the connector has nothing to connect to?
@@ -75,6 +76,9 @@ Removed that, and it all works now :) Should I more thoroughly remove the connec
 
 We successfully proxy through to an already-running hub instance. Now, let's start the hub ourselves.
 
+### Actually starting the hub via `ember s`
+Just a simple `spawn` of docker run starts it no problem. Now I should decide how to stop it, whether to run detached, etc.
+
 
 
 ### Running hub manually
@@ -86,3 +90,4 @@ We successfully proxy through to an already-running hub instance. Now, let's sta
 ## Random thoughts
 - I was wondering last night about the nature of using `docker run` without detaching. I know the `docker` cli is actually just a client which talks to the daemon. So it actually would seem kinda weird if the running container was tied to the cli process. Maybe it actually just traps your ctrl-c, and forwards a termination signal to the agent? I think we can test this by doing an attached run, force killing the cli process, and seeing if the container continues running. Yup. `docker run nginx`, then `kill -9` that process's pid, and the container is still running.
 - Don't forget to swap out `koa-proxy` for something more recent
+- What happens if you `await` a non-promise? Works just fine, as if you wrapped it in a Promise.resolve()
