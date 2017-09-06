@@ -13,4 +13,4 @@ Ok - we just want `ember serve` to proxy requests to an already-running hub. Thi
 
 
 ## Random thoughts
-- I was pondering last night on the nature of using `docker run` without detaching. I know the `docker` cli is actually just a client which talks to the daemon. So it actually would seem kinda weird if the running container was tied to the cli process. Maybe it actually just traps your ctrl-c, and forwards a termination signal to the agent? I think we can test this by doing an attached run, force killing the cli process, and seeing if the container continues running.
+- I was pondering last night on the nature of using `docker run` without detaching. I know the `docker` cli is actually just a client which talks to the daemon. So it actually would seem kinda weird if the running container was tied to the cli process. Maybe it actually just traps your ctrl-c, and forwards a termination signal to the agent? I think we can test this by doing an attached run, force killing the cli process, and seeing if the container continues running. Yup. `docker run nginx`, then `kill -9` that process's pid, and the container is still running.
