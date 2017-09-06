@@ -5,7 +5,7 @@
 
 ## Working notes
 Ok - we just want `ember serve` to proxy requests to an already-running hub. This will require us to pull out the code generation stuff.
-Hmm, `koa-proxy` is actually pretty old. The docs show outdated example code that doesn't work with the current koa version, and it uses a generators instead of async functions. I should revisit and find a better option later.
+Hmm, `koa-proxy` is actually pretty old. The docs show outdated example code that doesn't work with the current koa version, and it uses a generators instead of async functions. I should revisit and find a better option later, but it works for now.
 
 ### Running hub manually
 - `docker build -t cardstack-app .`
