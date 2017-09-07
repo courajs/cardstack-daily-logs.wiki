@@ -28,6 +28,33 @@ Actually, first, I found something interesting in ember-cli startup about captur
 
 Well, whatever trigger mechanism we use for the cleanup, it's gonna be about the same process. Let's write the cleanup process and trigger it manually.
 
+## Ed call
+Maybe the Dockerfile COPY can just copy everything except node_modules?
+
+We can put the .dockerignore in the default generator?
+
+Actually, we really only need a few things - the package.json, cardstack folder, in-repo addons
+
+Start of admin gui, geo field editor.
+Breaking change - plugin configs no longer have the module prop, just use id.
+A searcher for feature resources.
+Moving implicit dependencies like field type & plugin config to real jsonapi relationships
+
+ember-cli
+weird stuff goes on during exit.
+Some output doesn't get flushed on exit.
+Debugging in VSCode helps a lot.
+Cleanup stuff waits for broccoli to exit.
+On master, we make sure broccoli always exits.
+To shut down docker containers and stuff, we could use the same capture exit thing?
+In ember-cli's util folders, it has functions for adding exit handlers
+`willInterruptProcess`
+`addHandler`, `removeHandler`, `teardown`
+ember-cli is a peer dependency, you don't need a direct dep.
+We could do something someday with a heartbeat into the docker container, to shut itself down if ember-cli gets `kill -9` or something
+Kubernetes! fate-sharing might be useful - if X dies, take me down too.
+
+
 
 
 ### Running hub manually
