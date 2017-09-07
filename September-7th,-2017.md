@@ -28,7 +28,7 @@ Actually, first, I found something interesting in ember-cli startup about captur
 
 Well, whatever trigger mechanism we use for the cleanup, it's gonna be about the same process. Let's write the cleanup process and trigger it manually.
 
-## Ed call
+### Ed call
 Maybe the Dockerfile COPY can just copy everything except node_modules?
 
 We can put the .dockerignore in the default generator?
@@ -54,6 +54,11 @@ ember-cli is a peer dependency, you don't need a direct dep.
 We could do something someday with a heartbeat into the docker container, to shut itself down if ember-cli gets `kill -9` or something
 Kubernetes! fate-sharing might be useful - if X dies, take me down too.
 
+
+### Kubernetes
+Ed raised the idea of having an orchestrator that will clean itself up. We can send it a signal, or maybe a message over whatever communication channel the broccoli connector is using to trigger a shutdown & cleanup, or it can be in heartbeat mode where after some timeout it will decide the parent process has terminated and will automatically shut down and clean up.
+
+So, I'm gonna dig into kubernetes a bit to see if we can run this in the container, what the capabilities are like, what it would be like to use it, etc.
 
 
 
