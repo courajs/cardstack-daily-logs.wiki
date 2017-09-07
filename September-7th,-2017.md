@@ -24,6 +24,8 @@ I think I need to read up more on how processes work, parent/child, waiting on p
 
 What is a process group? (mentioned in [the `child_process` docs](https://nodejs.org/api/child_process.html#child_process_options_detached))
 
+Actually, first, I found something interesting in ember-cli startup about capturing process.exit and the like: https://github.com/ember-cli/ember-cli/blob/master/lib/cli/index.js#L70
+
 
 
 ### Running hub manually
