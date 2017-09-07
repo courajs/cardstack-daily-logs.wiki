@@ -26,6 +26,8 @@ What is a process group? (mentioned in [the `child_process` docs](https://nodejs
 
 Actually, first, I found something interesting in ember-cli startup about capturing process.exit and the like: https://github.com/ember-cli/ember-cli/blob/master/lib/cli/index.js#L70
 
+Well, whatever trigger mechanism we use for the cleanup, it's gonna be about the same process. Let's write the cleanup process and trigger it manually.
+
 
 
 ### Running hub manually
