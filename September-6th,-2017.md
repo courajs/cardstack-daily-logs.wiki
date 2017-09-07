@@ -2,6 +2,7 @@
 `ember s` runs the hub in a container for a stock, minimal cardstack app. But we can skip code generation for now.
 
 ## Workday summary
+So today I got `ember serve` successfully completing the broccoli build, and spinning up the hub docker container. Next is to figure out how we manage teardown, as well as managing other resources like the network and the elasticsearch container.
 
 ## Working notes
 Ok - we just want `ember serve` to proxy requests to an already-running hub. This will require us to pull out the code generation stuff.
