@@ -12,7 +12,17 @@ Maybe it's fine to use `spawnSync` and friends here? We do actually want to make
 
 Hmmmm, seems like the process exit event doesn't fire when you ctrl-c! How do we handle this well?
 
-I guess I always see that `cleaning up...` message when I exit ember-cli. Maybe there's a hook? Doesn't seem like there's one in [the addon hooks](https://ember-cli.com/api/classes/Addon.html). I guess I'll dig into ember-cli code and see where that message comes from.
+I guess I always see that `cleaning up...` message when I exit ember-cli. Maybe there's a hook? Doesn't seem like there's one in [the addon hooks](https://ember-cli.com/api/classes/Addon.html). I guess I'll dig into ember-cli code and see where that message comes from. It's [here](https://github.com/ember-cli/ember-cli/blob/bcd012894c50678830b518c2599901165f93d53b/lib/models/builder.js#L189). It's the cleanup for the broccoli build though, doesn't seem like the right place for our cleanup.
+
+Hmm, no answer here that's obvious to me. I guess I'll look into listening for the SIGINT signal? Supposedly that doesn't work on Windows though :/
+
+Actually, that may be old information. I think ctrl-c on Windows may be sort of manually mapped to a SIGINT event: https://github.com/nodejs/node-v0.x-archive/issues/1553
+
+Hmm, I had a bit of a random idea. I'm not sure if it's feasible, since I'm a little fuzzy on OS process mechanics. Can we spawn a new watcher process, that just waits for the ember-cli process to exit? And then when it does, it stops the containers?
+
+I think I need to read up more on how processes work, parent/child, waiting on processes, etc.
+
+What is a process group? (mentioned in [the `child_process` docs](https://nodejs.org/api/child_process.html#child_process_options_detached))
 
 
 
