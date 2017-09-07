@@ -60,6 +60,10 @@ Ed raised the idea of having an orchestrator that will clean itself up. We can s
 
 So, I'm gonna dig into kubernetes a bit to see if we can run this in the container, what the capabilities are like, what it would be like to use it, etc. Let's check out [the tutorial](https://kubernetes.io/docs/tutorials/kubernetes-basics/).
 
+Ok - bunch of interesting stuff here.
+
+I did a little reading about k8, and rkt. I forgot to take notes, since I'm a little new to this constant notes thing.
+
 
 
 ### Running hub manually
