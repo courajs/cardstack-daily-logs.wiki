@@ -21,7 +21,11 @@ So it looks like `engine.io` is the extracted core communication stuff. Since I'
 
 Although, it does do websocket connection upgrade stuff. Is there a simpler thing for just talking to a tcp socket?
 
-Maybe we should just use the node api's? https://nodejs.org/api/net.html#net_socket_connect
+Maybe we should just use the node APIs? https://nodejs.org/api/net.html#net_socket_connect
+
+Ok, after reading the `net` module docs a bit, I think a simple event system based around that should be fine.
+
+I'm gonna take a few minutes and write a simple event channel client/server thingy.
 
 
 # Random thoughts
