@@ -27,6 +27,11 @@ Ok, after reading the `net` module docs a bit, I think a simple event system bas
 
 I'm gonna take a few minutes and write a simple event channel client/server thingy.
 
+Actually, I found this [`nssocket`](https://www.npmjs.com/package/nssocket) module that looks nice. It's not _perfect_ - the last release was 2 years ago, and the docs are a little verbose. I could also just take heavy inspiration from it and write my own. But I'm gonna try using it first, and see if I run into any issues.
+
+## `nssocket`
+It works great! The API is slightly different, but this is pretty much what I envisioned. Let's stick this into the hub.
+
 
 # Random thoughts
 - If the hub orchestrates its own stuff, it's gonna need to create a network, and connect itself to it. To do that, it's gonna need its own container id. Can it get that? Seems like yeah, should be possible. Maybe it's [in `/proc/self/cgroup`](https://stackoverflow.com/questions/20995351/docker-how-to-get-container-information-from-within-the-container)?
