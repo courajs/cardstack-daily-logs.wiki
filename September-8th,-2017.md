@@ -12,6 +12,17 @@ Alright, there are a couple tasks here:
 
 I'm sure a few more things will fall out, let's get started.
 
+## Socket.io
+I haven't used socket.io in like 4 years, so I'm gonna go check out the API and stuff
+
+The tutorial is browser/server focused, I don't know how awkward the support is for simple node<->node communication.
+
+So it looks like `engine.io` is the extracted core communication stuff. Since I'm not gonna want rooms or anything, this may be the way to go.
+
+Although, it does do websocket connection upgrade stuff. Is there a simpler thing for just talking to a tcp socket?
+
+Maybe we should just use the node api's? https://nodejs.org/api/net.html#net_socket_connect
+
 
 # Random thoughts
 - If the hub orchestrates its own stuff, it's gonna need to create a network, and connect itself to it. To do that, it's gonna need its own container id. Can it get that? Seems like yeah, should be possible. Maybe it's [in `/proc/self/cgroup`](https://stackoverflow.com/questions/20995351/docker-how-to-get-container-information-from-within-the-container)?
