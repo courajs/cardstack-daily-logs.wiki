@@ -78,8 +78,27 @@ Only the first three exist in the current implementation. How do they work?
 
 How does the broccoli builder know the hub is initialized? This is a bit complicated. But basically we create a "connector" with a broccoli node. We pass the node (wrapped in a Funnel) to ember-cli. ember-cli tells that node to build, which is async. The build first awaits a promise which was generated on init, with the resolver stored on the connector. So, the build is waiting for that resolver to be called. When we start the hub up, we pass in the resolver. The hub instantiates the code generators, and any dependencies, then calls the resolver with the code generators. Now, the broccoli node moves on to actually calling the code generators, which may also be async. They can request data or schema from the hub, which won't resolve till it's all spun up and ready. Finally, the node takes the output of the code generation and finishes the build.
 
-How does broccoli fetch generated code from the hub?
+How does broccoli fetch generated code from the hub? It's handed instances of the code generators, calls their `generateCode` method, and gets a string.
+
 How does the hub cause a broccoli rebuild?
+The method is there in preparation, but it never actually does it.
+
+How should we do these in a containerized world?
+Main options:
+  - sockets/pipes
+  - unix signals
+    - seems pretty limited. There's SIGUSR1 and SIGUSR2, but node reserves SIGUSR1, and it seems a bit awkward
+    - actually, since containers are running in the docker vm, we can't send them signals directly, we go through the docker client. That's fine, but it means the containers actually can't send signals to the ember-cli process
+
+We really want some sort of message-passing channel.
+
+- The initial broccoli build needs to wait until the hub is up and running (container should notify ember-cli when it's ready)
+  - 
+- The broccoli build needs to fetch generated code from the hub
+  - http call to the generated code endpoint (socket, piggybacked)
+- When certain data or schema is modified, the hub needs to trigger a re-build in ember-cli
+- When ember-cli is shutting down, it should send a tear-down request to container
+- ember-cli should send a heartbeat to container
 
 
 
