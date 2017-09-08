@@ -113,6 +113,3 @@ I think we really want some sort of bi-directional message-passing channel.
 - `docker build -t cardstack-app .`
 - `docker run --rm -d --network other --network-alias elasticsearch cardstack/elasticsearch`
 - `docker run --rm -d --network other --publish 3000:3000 -e CARDSTACK_SESSIONS_KEY=D8fAVnWhfkhGCQMGPs6iwewA4uJxFvuUzmZIGXuvFs= cardstack-app`
-
-
-## Random thoughts
