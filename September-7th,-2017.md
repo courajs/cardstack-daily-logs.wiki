@@ -2,6 +2,14 @@
 `ember s` spins up an elasticsearch container, a hub container, and a network for them to communicate on, and tears them down on exit.
 
 ## Workday summary
+So I dove into the problem of properly starting and stopping the hub during `ember serve`.
+
+It's pretty easy to start, but stopping it reliably is a lot more difficult. There's no existing hook to do cleanup, and node's `process.on('exit')` doesn't fire in response to `SIGINT` from a user's ctrl-c. We can likely make use of [some private ember-cli code](https://github.com/ember-cli/ember-cli/blob/f46be84f38a0c790f864d5b982e675c206f59a45/lib/utilities/will-interrupt-process.js#L79) to handle most exit cases, but the worst cases of `SIGKILL`, force quit, etc. would still all be unhandled. 
+
+The basic reason we want to handle all this cleanly is developer experience & trust. If we leave garbage sitting around on their system, they'll start to think CardStack is unreliable. And big picture, we're trying to get a huge number of developers to jump onto CardStack as a platform.
+
+Anyway, Ed suggested we could give the hub a heartbeat mode, where it listens for a keepalive signal from the parent ember-cli process. We already need a communication channel for messages about ember-cli builds and code generation, so this should actually fit pretty naturally. We want some simple-to-use bi-directional communication channel. I think some nice abstraction (like socket.io) over a simple tcp connection should work nicely.
+
 ## Working notes
 ### Actually starting the hub via `ember s`
 Just a simple `spawn` of docker run starts it no problem. Now I should decide how to stop it, whether to run detached, etc.
