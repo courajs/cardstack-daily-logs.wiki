@@ -62,7 +62,24 @@ So, I'm gonna dig into kubernetes a bit to see if we can run this in the contain
 
 Ok - bunch of interesting stuff here.
 
-I did a little reading about k8, and rkt. I forgot to take notes, since I'm a little new to this constant notes thing.
+I did a little reading about k8, and rkt. I forgot to take notes, since I'm a little new to this constant notes thing. I'm gonna go back and do the same reading again and take notes, but I'm putting that off till tomorrow.
+
+In the meantime though, we are gonna need some kinda orchestrator thing. Although we might end up using kubernetes or similar to get into the desired state, we still need logic to crawl plugins and plugin-configs and stuff to figure out what things we actually need running, and that communication channel. I do feel like working on that tonight, so I'll get started.
+
+### Orchestrator and stuff
+So, what are the communication requirements between ember-cli and containers?
+- The initial broccoli build needs to wait until the hub is up and running (container should tell ember-cli when it's ready)
+- The broccoli build needs to fetch generated code from the hub
+- When certain data or schema is modified, the hub needs to trigger a re-build in ember-cli
+- When ember-cli is shutting down, it should send a tear-down request to container
+- ember-cli should send a heartbeat to container
+
+Only the first three exist in the current implementation. How do they work?
+
+How does the broccoli builder know the hub is initialized? This is a bit complicated. But basically we create a "connector" with a broccoli node. We pass the node (wrapped in a Funnel) to ember-cli. ember-cli tells that node to build, which is async. The build first awaits a promise which was generated on init, with the resolver stored on the connector. So, the build is waiting for that resolver to be called. When we start the hub up, we pass in the resolver. The hub instantiates the code generators, and any dependencies, then calls the resolver with the code generators. Now, the broccoli node moves on to actually calling the code generators, which may also be async. They can request data or schema from the hub, which won't resolve till it's all spun up and ready. Finally, the node takes the output of the code generation and finishes the build.
+
+How does broccoli fetch generated code from the hub?
+How does the hub cause a broccoli rebuild?
 
 
 
