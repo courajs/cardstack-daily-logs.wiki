@@ -1,6 +1,9 @@
 # Short-term goal
 Have the hub listen on another port for ember-cli to connect to, and respond to a shut-down message.
 
+# Workday Summary
+I really just investigated what would be the best communication channel between ember-cli and the hub. I settled on [`nssocket`](https://www.npmjs.com/package/nssocket), a small event-and-message-passing wrapper around tcp sockets.
+
 # Workday notes
 Alright, there are a couple tasks here:
 - [ ] Add another cli switch to hub server.js
