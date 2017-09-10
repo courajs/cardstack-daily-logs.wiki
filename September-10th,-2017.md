@@ -27,4 +27,8 @@ docker run -d --rm --publish 9200:9200 cardstack/elasticsearch; date; while ! cu
 ```
 So, I'm just gonna use a 30 second timeout for now to wait until I expect the server to be up.
 
-I was hoping we could create a network with no name, and just get the random id back. But, the name is a required parameter for creating the network. I guess we'll just generate one based on the name of the app
+I was hoping we could create a network with no name, and just get the random id back. But, the name is a required parameter for creating the network. I guess we'll just generate one based on the name of the app. We could always just generate random names for ourselves in the future, if avoiding collisions like that is ever important in the future.
+
+Ok, I'm creating the network, and running the elasticsearch container on that network. Now this orchestration container just needs to attach itself to the network so that it can communicate with the elasticsearch container.
+
+For that we need to somehow introspect our container id. I looked briefly into this the other day, it should be doable.
