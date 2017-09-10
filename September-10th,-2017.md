@@ -14,3 +14,8 @@ Ok, so now I have to start adding some startup/shutdown features to the hub. I t
 - [ ] with orchestrator flag, start the elasticsearch container
 - [ ] add shutdown routine, stops elasticsearch
 - [ ] run shutdown in response to shutdown message on socket
+
+Don't really need to run `ember serve` to test this stuff. Here's the manual command:
+```
+docker run -d --rm --label com.cardstack --network other --publish 3000:3000 --publish 6785:6785 --mount type=bind,src=/Users/aaron/dev/cardstack/packages/hub,dst=/hub/app/node_modules/@cardstack/hub -e CARDSTACK_SESSIONS_KEY=TK+9lwT7Xx3gwZgHRptuqfg+vB37C5HNyb+We3Cd00c= cardstack-app
+```
