@@ -17,5 +17,14 @@ Ok, so now I have to start adding some startup/shutdown features to the hub. I t
 
 Don't really need to run `ember serve` to test this stuff. Here's the manual command:
 ```
-docker run -d --rm --label com.cardstack --network other --publish 3000:3000 --publish 6785:6785 --mount type=bind,src=/Users/aaron/dev/cardstack/packages/hub,dst=/hub/app/node_modules/@cardstack/hub -e CARDSTACK_SESSIONS_KEY=TK+9lwT7Xx3gwZgHRptuqfg+vB37C5HNyb+We3Cd00c= cardstack-app
+docker run --rm --label com.cardstack --network other --publish 3000:3000 --publish 6785:6785 --mount type=bind,src=/Users/aaron/dev/cardstack/packages/hub,dst=/hub/app/node_modules/@cardstack/hub --mount type=bind,src=/var/run/docker.sock,dst=/var/run/docker.sock -e CARDSTACK_SESSIONS_KEY=TK+9lwT7Xx3gwZgHRptuqfg+vB37C5HNyb+We3Cd00c= cardstack-app
 ```
+
+I don't really want to deal with figuring out how to reliably see if elasticsearch has come up fully, so I just wanted to know how fast it comes up.
+Starting up the cardstack/elasticsearch container took about 22 seconds, checked using this command:
+```
+docker run -d --rm --publish 9200:9200 cardstack/elasticsearch; date; while ! curl http://localhost:9200; do echo hey; sleep 1; done; date
+```
+So, I'm just gonna use a 30 second timeout for now to wait until I expect the server to be up.
+
+I was hoping we could create a network with no name, and just get the random id back. But, the name is a required parameter for creating the network. I guess we'll just generate one based on the name of the app
