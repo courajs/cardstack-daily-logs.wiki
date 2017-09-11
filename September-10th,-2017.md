@@ -32,3 +32,25 @@ I was hoping we could create a network with no name, and just get the random id 
 Ok, I'm creating the network, and running the elasticsearch container on that network. Now this orchestration container just needs to attach itself to the network so that it can communicate with the elasticsearch container.
 
 For that we need to somehow introspect our container id. I looked briefly into this the other day, it should be doable.
+
+So it seems docker sets the hostname of the container to be the short id of the container. But that doesn't quite feel reliable to me - you can specify the hostname of a container manually, which would overwrite this. Instead I think the `/proc/self/cgroup` is the way to go. But, I wanna learn more about what `/proc/self` and cgroups are.
+
+- https://wiki.archlinux.org/index.php/cgroups
+- https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/6/html/resource_management_guide/ch01
+- http://tuhrig.de/how-to-know-you-are-inside-a-docker-container/
+
+Ah, so inside `/proc` is a virtual filesystem which gives information about kernel structures.
+
+`/proc/[pid]` is information about the process with that pid. `/proc/self` is also available, with information about whatever process is accessing it.
+
+This is a Linux thing, doesn't exist on OSX.
+
+- http://man7.org/linux/man-pages/man5/proc.5.html
+- http://man7.org/linux/man-pages/man7/cgroups.7.html (this stuff is so interesting! There is all sorts of information you can get about running processes from this `proc` filesystem)
+- https://raesene.github.io/blog/2016/03/06/The-Dangers-Of-Docker.sock/ (moral of the story - don't bind docker.sock into unknown/untrusted containers. This doesn't say much about binding it in a trusted container. So if people trust cardstack & the hub, it seems maybe ok to mount it. We definitely shouldn't pass it into plugin containers though.)
+- http://man7.org/linux/man-pages/man7/namespaces.7.html (Right, cgroups aren't the only form of isolation docker uses. The other main one is namespaces: https://docs.docker.com/engine/faq/#does-docker-run-on-linux-macos-and-windows)
+
+
+# Random thoughts
+- How do I find out what version of the linux kernel I'm running? `uname -r`
+- "Writing the value 0 to a cgroup.procs file causes the writing process to be moved to the corresponding cgroup" I just had a cool image of one of those hacking scenes in a movie - "I've tricked them into assigning themselves to a limited cgroup"
