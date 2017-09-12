@@ -1,11 +1,12 @@
 # Overall status
 I'm working on pulling in docker to the CardStack hub. First, just to improve the developer experience, then to add a microservice feature type.
 
-# [[Today's log (9/11/2017)|September 11th, 2017]]
+# [[Today's log (9/12/2017)|September 12th, 2017]]
 
 # [[Random things to revisit]]
 
 # Past logs
+- [[Monday 9/11/17|September 11th, 2017]]
 - [[Sunday 9/10/17|September 10th, 2017]]
 - [[Friday 9/8/17|September 8th, 2017]]
 - [[Thursday 9/7/17|September 7th, 2017]]
