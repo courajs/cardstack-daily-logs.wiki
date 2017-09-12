@@ -1,3 +1,4 @@
+- Mode to keep vs auto-remove containers
 - Don't forget to swap out `koa-proxy` for something more recent
 - What do I have to do about `ELASTICSEARCH_PREFIX`?
 - How should we dockerignore node_modules correctly?
