@@ -3,6 +3,21 @@ I'm working on pulling in docker to the CardStack hub. First, just to improve th
 
 # [[Today's log (9/12/2017)|September 12th, 2017]]
 
+# High-level upcoming task list
+- [x] `ember serve` spins up a simple hub container for a specific app
+- [ ] Set up a heartbeat between ember-cli and the hub, so a crashed or force-quit ember-cli won't leave a dangling hub
+- [ ] `ember serve` spins up a simple hub container for a given, basic app
+- [ ] Add code-generation support across the container boundary
+- [ ] `ember serve` just works for a basic app
+- [ ] `ember test` just works for a basic app
+- [ ] `ember serve` works correctly for locally linked dependencies (including hub)
+- [ ] make the node-tests work correctly with docker stuff
+- [ ] get integrated correctly with Travis and such
+- [ ] SHIP IT
+- [ ] add full support for docker-service plugin features
+- [ ] REALLY SHIP IT
+
+
 # [[Random things to revisit]]
 
 # Past logs
