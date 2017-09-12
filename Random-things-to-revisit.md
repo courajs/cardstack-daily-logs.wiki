@@ -1,3 +1,9 @@
+- audit docker labels
+- yarn install --pure-lockfile vs --frozen-lockfile
+- make sure to check docker version
+- where can we add detection for if things have been linked/unlined,
+  installed/uninstalled?
+- What did I mean when I wrote this? "check if linked packages have microservices?"
 - Better way than timeout of deciding elasticsearch is ready
 - Mode to keep vs auto-remove containers
 - Don't forget to swap out `koa-proxy` for something more recent
