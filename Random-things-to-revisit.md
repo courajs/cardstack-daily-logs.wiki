@@ -1,3 +1,8 @@
+- loop curl call to elasticsearch (intermediate step before HEALTHCHECK)
+- more explicitly mark files run on host (more backwards-compatible)
+- handle missing docker images (in orchestrator)
+- docker elasticsearch spawn failure
+- chrome debugger port support
 - audit docker labels
 - yarn install --pure-lockfile vs --frozen-lockfile
 - make sure to check docker version
