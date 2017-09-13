@@ -1,3 +1,5 @@
+- we can always just require plugins to provide some `ready` method
+- can you make `docker run` not return until the healthcheck passes?
 - loop curl call to elasticsearch (intermediate step before HEALTHCHECK)
 - more explicitly mark files run on host (more backwards-compatible)
 - handle missing docker images (in orchestrator)
