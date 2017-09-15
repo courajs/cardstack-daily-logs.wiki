@@ -13,3 +13,5 @@ I'm also realizing though, that this may be something we want our full-featured 
 https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-probes/
 
 Ok yeah, let's do some simple http loop for now.
+
+# ! Don't forget to handle actual failures of the docker run !
