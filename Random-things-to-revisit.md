@@ -1,3 +1,4 @@
+- maybe [`dockerfilejs`](https://www.npmjs.com/package/dockerfilejs) for Dockerfile generation?
 - global state stuff should be minimized, kept async, to allow for better decentralization later
 - we can always just require plugins to provide some `ready` method
 - can you make `docker run` not return until the healthcheck passes?
