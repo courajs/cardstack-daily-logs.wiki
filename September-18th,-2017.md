@@ -55,3 +55,15 @@ So, I branched from master to start adding the feature flag seams I needed. I re
 Oh wow, it's installed by default with npm 5! I didn't know you could do `npm it` to install and then run tests. Wow, you can put the output of `npx --shell-auto-fallback` into your shell profile, and it will try npx when you type a command that doesn't exist on your system. That doesn't really appeal to me, but it taught me that you can have a command not found handler in bash! New-ish in [Bash 4](http://tldp.org/LDP/abs/html/bashver4.html). Just create a function named `command_not_found_handle` and it will be called whenever a command isn't builtin or found in your path. Cool!
 
 Anyway, I ran `npx lerna bootstrap`, and no yarn.lock diffs popped up, so we can get started.
+
+
+
+### Todo:
+- [ ] Add `--containerized` flag to `bin/server.js` (just logs something though)
+- [ ] 
+
+
+
+# Random thoughts
+- Should we always listen for ember-cli? Seems like a thing we'd disable in production. That's why I originally had these as two different cli flags. Let's just keep it as one for now though, it should be easy enough to split the ember-cli connector stuff out later.
+- I read up on microtasks and promise callback scheduling the other day, after Ed mentioned it. I just started wondering whether the callback given to `new Promise()` is called synchronously or scheduled for later. A quick experiment with node shows that it is called synchronously by the constructor.
