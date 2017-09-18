@@ -59,13 +59,29 @@ Anyway, I ran `npx lerna bootstrap`, and no yarn.lock diffs popped up, so we can
 Hmm. Feature flag for `bin/server.js` is easy, since it's a cli and you can just pass another flag. How should we handle feature flag for ember-cli? Env variable? Config file? Probably environment variable is easiest. It's temporary anyway.
 
 ### Todo:
-- [ ] Get basic-cardstack running with master hub (?)
+- [x] Get basic-cardstack running with master hub (?)
 - [ ] Add `--containerized` flag to `bin/server.js` (just logs something though)
 - [ ] `makeServer` listens for ember-cli to shut down properly
 - [ ] `CONTAINERIZED_HUB= ember serve` doesn't create the broccoli connector
 - [ ] ember serve creates the proxy instead of instantiating the hub
 - [ ] ember serve starts the `cardstack-app` container and sends the heartbeat
 - [ ] hub creates network and starts elasticsearch
+
+Alright, after forgetting and playing around with `yarn upgrade` commands, it seems like `basic-cardstack` works with newest master with no modifications. I think this is because I happened to make the id of the ephemeral plugin-config "@cardstack/ephemeral". I cleaned it up by removing the no-longer-needed `module` attribute.
+
+Ok, to add the flag to server.js, I need a good command to run it manually. I think I have this in my notes from two weeks ago. Wow, guessed on the first try, it was [[on the 10th|September-10th,-2017]]:
+```
+docker run -it --rm --publish 3000:3000 --publish 6785:6785 --mount type=bind,src=/Users/aaron/dev/cardstack/packages/hub,dst=/hub/app/node_modules/@cardstack/hub --mount type=bind,src=/var/run/docker.sock,dst=/var/run/docker.sock -e CARDSTACK_SESSIONS_KEY=TK+9lwT7Xx3gwZgHRptuqfg+vB37C5HNyb+We3Cd00c= cardstack-app
+```
+(but the correct command has to be built into the image. I'll modify the basic-cardstack Dockerfile to use the --containerized flag instead of the ones I was using earlier)
+
+For some reason when I get the "no living connections" error running the command above, it doesn't respond to ctrl-c. I tried running the server manually on the host, and it exits just fine, even when it's gotten that error. Maybe docker isn't correctly sending the signal? Hmm, I can add listeners for SIGINT and SIGTERM to see if/when it's getting them.
+
+Did so, when running natively it sees a SIGINT on ctrl-c. Docker appears not to send the signal when using the run command above. Dang. I've done this entire thing before! I was missing `-it`. Pretty annoying honestly. I'll add it above so ctrl-c works correctly.
+
+Oh well. Worth it to build the habit of always finding a good feedback cycle.
+
+
 
 
 
