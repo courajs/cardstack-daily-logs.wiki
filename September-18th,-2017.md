@@ -30,7 +30,6 @@ What are the actual changes on our branch?
   - `koa-proxy`
   - `nssocket`
   - `superagent` (already had transitively, but now depend on directly)
-- add flags to `bin/server.js`
 - `index.js`
   - disconnect broccoli connector
   - call out to `startHub` to start containers and get proxy middleware
@@ -38,6 +37,8 @@ What are the actual changes on our branch?
   - launch main app container & wait for `ready` message
   - send heartbeats to container
   - create proxy middleware
+- `bin/server.js`
+  - add --orchestrator flags
 - `main.js`
   - start the orchestrator and wait on it before instantiating hub
   - listen via `nssocket` for ember-cli heartbeats
@@ -46,3 +47,10 @@ What are the actual changes on our branch?
   - create & join docker network
   - spawn elasticsearch and wait for responsiveness
   - stop elasticsearch, leave & destroy network, shutdown
+
+So, I branched from master to start adding the feature flag seams I needed. I realized maybe I should `lerna bootstrap` to make sure stuff was all up to date. I still haven't installed lerna globally, because I don't like doing that. I was about to PR adding it to the `package.json` `scripts` entry, to allow `npm run lerna -- bootstrap`, but I remembered someone telling me about `npx`, which basically lets you use locally installed things more easily.
+
+- https://medium.com/@maybekatz/introducing-npx-an-npm-package-runner-55f7d4bd282b
+
+Oh wow, it's installed by default with npm 5! I didn't know you could do `npm it` to install and then run tests. Wow, you can put the output of `npx --shell-auto-fallback` into your shell profile, and it will try npx when you type a command that doesn't exist on your system. That doesn't really appeal to me, but it taught me that you can have a command not found handler in bash! New-ish in [Bash 4](http://tldp.org/LDP/abs/html/bashver4.html). Just create a function named `command_not_found_handle` and it will be called whenever a command isn't builtin or found in your path. Cool!
+
