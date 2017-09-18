@@ -56,14 +56,29 @@ Oh wow, it's installed by default with npm 5! I didn't know you could do `npm it
 
 Anyway, I ran `npx lerna bootstrap`, and no yarn.lock diffs popped up, so we can get started.
 
-
+Hmm. Feature flag for `bin/server.js` is easy, since it's a cli and you can just pass another flag. How should we handle feature flag for ember-cli? Env variable? Config file? 
 
 ### Todo:
+- [ ] Get basic-cardstack running with master hub (?)
 - [ ] Add `--containerized` flag to `bin/server.js` (just logs something though)
-- [ ] 
+- [ ] `makeServer` listens for ember-cli to shut down properly
+- [ ] `CONTAINERIZED_HUB= ember serve` doesn't create the broccoli connector
+- [ ] ember serve creates the proxy instead of instantiating the hub
+- [ ] ember serve starts the `cardstack-app` container and sends the heartbeat
+- [ ] hub creates network and starts elasticsearch
+
 
 
 
 # Random thoughts
 - Should we always listen for ember-cli? Seems like a thing we'd disable in production. That's why I originally had these as two different cli flags. Let's just keep it as one for now though, it should be easy enough to split the ember-cli connector stuff out later.
 - I read up on microtasks and promise callback scheduling the other day, after Ed mentioned it. I just started wondering whether the callback given to `new Promise()` is called synchronously or scheduled for later. A quick experiment with node shows that it is called synchronously by the constructor.
+- I know environment variables don't really do true/false, they're string variables. I think I've seen `DO_THING=true` before, but it's not really necessary. I was wondering if there's a way to give an env var without needing to specify some dummy variable. Turns out you can just not put anything on the right side of the equals sign:
+```
+🚀 ~$ node -e "console.log(JSON.stringify(process.env.VAR));"
+undefined
+🚀 ~$ VAR= node -e "console.log(JSON.stringify(process.env.VAR));"
+""
+```
+- Which npm scripts do you not have to say `run` in front of?
+- The heartbeat thing should create one shutdown callback, instead of one for each listener. Then, as long as _any_ ember-cli is pinging it, it will stay up, instead of shutting down when any heartbeat drops.
