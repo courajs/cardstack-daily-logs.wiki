@@ -56,7 +56,7 @@ Oh wow, it's installed by default with npm 5! I didn't know you could do `npm it
 
 Anyway, I ran `npx lerna bootstrap`, and no yarn.lock diffs popped up, so we can get started.
 
-Hmm. Feature flag for `bin/server.js` is easy, since it's a cli and you can just pass another flag. How should we handle feature flag for ember-cli? Env variable? Config file? 
+Hmm. Feature flag for `bin/server.js` is easy, since it's a cli and you can just pass another flag. How should we handle feature flag for ember-cli? Env variable? Config file? Probably environment variable is easiest. It's temporary anyway.
 
 ### Todo:
 - [ ] Get basic-cardstack running with master hub (?)
