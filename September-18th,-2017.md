@@ -54,3 +54,4 @@ So, I branched from master to start adding the feature flag seams I needed. I re
 
 Oh wow, it's installed by default with npm 5! I didn't know you could do `npm it` to install and then run tests. Wow, you can put the output of `npx --shell-auto-fallback` into your shell profile, and it will try npx when you type a command that doesn't exist on your system. That doesn't really appeal to me, but it taught me that you can have a command not found handler in bash! New-ish in [Bash 4](http://tldp.org/LDP/abs/html/bashver4.html). Just create a function named `command_not_found_handle` and it will be called whenever a command isn't builtin or found in your path. Cool!
 
+Anyway, I ran `npx lerna bootstrap`, and no yarn.lock diffs popped up, so we can get started.
