@@ -10,8 +10,8 @@ Get the current container stuff integrated in `master` behind a feature flag
 - [x] `CONTAINERIZED_HUB= ember serve` doesn't create the broccoli connector
 - [x] ember serve doesn't instantiate the hub
 - [x] ember serve starts the `cardstack-app` container and sends the heartbeat
-- [?] ember serve creates a proxy to the hub container
-- [ ] hub creates network and starts elasticsearch
+- [x] ember serve creates a proxy to the hub container
+- [x] hub creates network and starts elasticsearch
   - [ ] good process exit error handling
 
 Run natively, to make sure I haven't broken old usage:
@@ -39,6 +39,9 @@ In the meantime, I'll move on to the ember-cli side of things.
 Alright, got distracted because I realized you get no logging by default if you don't specify the DEBUG env var. I added some to the commands above.
 
 So, I lowered the heartbeat timeout, and I started to see the server shut down really soon after startup. It seems that the broccoli build never yields the event loop, which means my setInterval for the heartbeat was getting delayed. I saw a gap of 4.7 seconds between 2 runs. I guess our timeout should be more than 5 seconds? This will get longer and longer for bigger apps though. But a longer and longer timeout means cleanup is slower and slower. How do we take care of that? For now, I'll just make it a longer timeout.
+
+Ok, things are pretty much working! I do want to clean things up around spawned process output though. Right now I'm just using `{stdio: 'inherit'}` for all spawned docker processes. This means any error will show up in the logs, but it also litters the logs with random container ids and stuff with no context. Really we just want to show the output in case of a failure. Maybe we can use `child_process.exec` instead of spawn to make it easier?
+
 
 # Random thoughts
 - We should pass the `DEBUG` and `DEBUG_LEVEL` environment variables through into the hub container
