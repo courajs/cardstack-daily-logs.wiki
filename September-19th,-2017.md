@@ -42,6 +42,10 @@ So, I lowered the heartbeat timeout, and I started to see the server shut down r
 
 Ok, things are pretty much working! I do want to clean things up around spawned process output though. Right now I'm just using `{stdio: 'inherit'}` for all spawned docker processes. This means any error will show up in the logs, but it also litters the logs with random container ids and stuff with no context. Really we just want to show the output in case of a failure. Maybe we can use `child_process.exec` instead of spawn to make it easier?
 
+I just learned about `util.promisify`! Pretty sweet! Works with a lot of native node APIs (even setTimeout, via util.promisify.custom).
+
+Now I'm digging in a little bit to how `debug` works with multi-line strings. Can log a `stdout` from a child process, or a stack trace, and have it look nice?
+
 
 # Random thoughts
 - We should pass the `DEBUG` and `DEBUG_LEVEL` environment variables through into the hub container
