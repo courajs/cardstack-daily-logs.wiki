@@ -7,14 +7,16 @@ Get the current container stuff integrated in `master` behind a feature flag
 - [x] Get basic-cardstack running with master hub (?)
 - [x] Add `--containerized` flag to `bin/server.js` (just logs something though)
 - [x] `makeServer` listens for ember-cli to shut down properly
-- [ ] `CONTAINERIZED_HUB= ember serve` doesn't create the broccoli connector
-- [ ] ember serve creates the proxy instead of instantiating the hub
-- [ ] ember serve starts the `cardstack-app` container and sends the heartbeat
+- [x] `CONTAINERIZED_HUB= ember serve` doesn't create the broccoli connector
+- [x] ember serve doesn't instantiate the hub
+- [x] ember serve starts the `cardstack-app` container and sends the heartbeat
+- [?] ember serve creates a proxy to the hub container
 - [ ] hub creates network and starts elasticsearch
+  - [ ] good process exit error handling
 
 Run natively, to make sure I haven't broken old usage:
 ```
-cd /Users/aaron/dev/basic-cardstack; CARDSTACK_SESSIONS_KEY=TK+9lwT7Xx3gwZgHRptuqfg+vB37C5HNyb+We3Cd00c= node node_modules/@cardstack/hub/bin/server.js cardstack/seeds/development -d
+cd /Users/aaron/dev/basic-cardstack; DEBUG=cardstack/* CARDSTACK_SESSIONS_KEY=TK+9lwT7Xx3gwZgHRptuqfg+vB37C5HNyb+We3Cd00c= node node_modules/@cardstack/hub/bin/server.js cardstack/seeds/development -d
 ```
 And containerized:
 ```
@@ -30,3 +32,15 @@ You get a logger from `plugin-utils/logger.js`. There are five logging levels:
 - `debug`: Good stuff to see while you're developing
 - `trace`: Stupidly verbose for when you want to comb through the logs in excruciating detail to fix a bug
 
+Ok, I got rid of all my console logs. Now this build should pass on travis.
+
+In the meantime, I'll move on to the ember-cli side of things.
+
+Alright, got distracted because I realized you get no logging by default if you don't specify the DEBUG env var. I added some to the commands above.
+
+So, I lowered the heartbeat timeout, and I started to see the server shut down really soon after startup. It seems that the broccoli build never yields the event loop, which means my setInterval for the heartbeat was getting delayed. I saw a gap of 4.7 seconds between 2 runs. I guess our timeout should be more than 5 seconds? This will get longer and longer for bigger apps though. But a longer and longer timeout means cleanup is slower and slower. How do we take care of that? For now, I'll just make it a longer timeout.
+
+# Random thoughts
+- We should pass the `DEBUG` and `DEBUG_LEVEL` environment variables through into the hub container
+- We should default `DEBUG` and `DEBUG_LEVEL` well for dev and prod
+- How do we handle long broccoli builds blocking the heartbeat?
