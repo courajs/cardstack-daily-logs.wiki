@@ -60,8 +60,8 @@ Hmm. Feature flag for `bin/server.js` is easy, since it's a cli and you can just
 
 ### Todo:
 - [x] Get basic-cardstack running with master hub (?)
-- [ ] Add `--containerized` flag to `bin/server.js` (just logs something though)
-- [ ] `makeServer` listens for ember-cli to shut down properly
+- [x] Add `--containerized` flag to `bin/server.js` (just logs something though)
+- [?] `makeServer` listens for ember-cli to shut down properly
 - [ ] `CONTAINERIZED_HUB= ember serve` doesn't create the broccoli connector
 - [ ] ember serve creates the proxy instead of instantiating the hub
 - [ ] ember serve starts the `cardstack-app` container and sends the heartbeat
@@ -81,9 +81,54 @@ Did so, when running natively it sees a SIGINT on ctrl-c. Docker appears not to 
 
 Oh well. Worth it to build the habit of always finding a good feedback cycle.
 
+I need to continue running this natively as I go to make sure it still works correctly:
+```
+cd /Users/aaron/dev/basic-cardstack; CARDSTACK_SESSIONS_KEY=TK+9lwT7Xx3gwZgHRptuqfg+vB37C5HNyb+We3Cd00c= node node_modules/@cardstack/hub/bin/server.js cardstack/seeds/development -d
+```
+And containerized:
+```
+docker run -it --rm --publish 3000:3000 --publish 6785:6785 --mount type=bind,src=/Users/aaron/dev/cardstack/packages/hub,dst=/hub/app/node_modules/@cardstack/hub --mount type=bind,src=/var/run/docker.sock,dst=/var/run/docker.sock -e CARDSTACK_SESSIONS_KEY=TK+9lwT7Xx3gwZgHRptuqfg+vB37C5HNyb+We3Cd00c= cardstack-app
+```
 
+Ok, I think I pulled in the code to shut down properly based on the ember-cli heartbeat. The ember-cli code isn't written yet, but I'd like to test the first half anyway. I'll create a couple test scripts to test the 'shutdown' message and the heartbeat.
+```
+// test-shutdown.js
+const nssocket = require('nssocket');
 
+let hub = new nssocket.NsSocket();
+hub.connect(6785);
 
+hub.data('ready', function() {
+  console.log('hub says its ready!');
+  setTimeout(function() {
+    console.log('telling it to shut down');
+    hub.send('shutdown');
+  }, 500);
+});
+```
+
+```
+//test-heartbeat.js
+const nssocket = require('nssocket');
+
+let hub = new nssocket.NsSocket();
+hub.connect(6785);
+
+hub.data('ready', function() {
+  console.log('hub says its ready!');
+  let i = 0;
+  setInterval(function() {
+    if (i++ < 5) {
+      hub.send('heartbeat');
+    } else {
+      console.log('dying off...');
+      process.exit(1);
+    }
+  }, 1000);
+});
+```
+
+Both worked! Seems like a good commit to me.
 
 
 # Random thoughts
