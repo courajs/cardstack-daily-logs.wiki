@@ -20,6 +20,9 @@ Next - in `ember test` in basic-cardstack.
 How you bring blockchain stuff - when self-hosting is easy, "blockchain people have been thinking about value exchange for a long time" - this is a real use case, not bullshit
 
 
+# Workday notes
+Ok, having a weird issue where ember-cli thinks it's successfully connecting to the hub, but the hub isn't seeing a connection. Not sure why.
+
 
 
 
