@@ -46,6 +46,31 @@ I just learned about `util.promisify`! Pretty sweet! Works with a lot of native 
 
 Now I'm digging in a little bit to how `debug` works with multi-line strings. Can log a `stdout` from a child process, or a stack trace, and have it look nice?
 
+Here are all the spawns that happen:
+- docker network create
+  - warn if the 
+- docker network attach hub
+- docker network detach hub
+- docker network destroy
+- docker run elasticsearch
+- docker stop elasticsearch
+- (exec) docker ps -q for elasticsearch id
+
+I'm thinking maybe we should use promisified `execFile`? It has a promise version, and makes it easy to get output. Not sure quite how rejection works with output. Turns out it's an Error object, with some extra properties (`code`, `killed`, `signal`, `stdout`, and `stderr`) which are all pretty useful.
+```js
+const execFile = require('util').promisify(require('child_process').execFile);
+async function go() {
+  try {
+    await execFile('docker', ['asdf']);
+  } catch (error) {
+    console.log('out:', error.stdout);
+    console.log('err:', error.stderr);
+    console.log('error:', error);
+  }
+}
+go();
+```
+
 
 # Random thoughts
 - We should pass the `DEBUG` and `DEBUG_LEVEL` environment variables through into the hub container
