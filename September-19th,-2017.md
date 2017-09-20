@@ -12,7 +12,7 @@ Get the current container stuff integrated in `master` behind a feature flag
 - [x] ember serve starts the `cardstack-app` container and sends the heartbeat
 - [x] ember serve creates a proxy to the hub container
 - [x] hub creates network and starts elasticsearch
-  - [x] ~~good~~ decent process exit error handling
+  - [x] ~~good~~ better process exit error handling
 
 Run natively, to make sure I haven't broken old usage:
 ```
