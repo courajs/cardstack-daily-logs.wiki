@@ -77,7 +77,8 @@ go();
 
 The promisified execs actually worked really well I think!
 
-
+Ok. We're good! Now I should do an alpha release so that `basic-cardstack` works out of the box. Then I can PR.
+Ooh - I should publish the `cardstack/elasticsearch` docker image, or change it to the published `:dev` one.
 
 
 # Random thoughts
