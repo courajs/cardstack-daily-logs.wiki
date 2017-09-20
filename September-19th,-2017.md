@@ -12,7 +12,7 @@ Get the current container stuff integrated in `master` behind a feature flag
 - [x] ember serve starts the `cardstack-app` container and sends the heartbeat
 - [x] ember serve creates a proxy to the hub container
 - [x] hub creates network and starts elasticsearch
-  - [ ] good process exit error handling
+  - [x] ~~good~~ decent process exit error handling
 
 Run natively, to make sure I haven't broken old usage:
 ```
@@ -35,6 +35,10 @@ You get a logger from `plugin-utils/logger.js`. There are five logging levels:
 Ok, I got rid of all my console logs. Now this build should pass on travis.
 
 In the meantime, I'll move on to the ember-cli side of things.
+
+```
+cd /Users/aaron/dev/basic-cardstack; CONTAINERIZED_HUB= ember serve
+```
 
 Alright, got distracted because I realized you get no logging by default if you don't specify the DEBUG env var. I added some to the commands above.
 
@@ -71,8 +75,21 @@ async function go() {
 go();
 ```
 
+The promisified execs actually worked really well I think!
+
+
+
 
 # Random thoughts
 - We should pass the `DEBUG` and `DEBUG_LEVEL` environment variables through into the hub container
 - We should default `DEBUG` and `DEBUG_LEVEL` well for dev and prod
 - How do we handle long broccoli builds blocking the heartbeat?
+- I feel like the logger should put the level of the message in the output. Current:
+```
+Wed, 20 Sep 2017 01:56:48 GMT cardstack/orchestrator Error creating docker network
+```
+Better(?):
+```
+Wed, 20 Sep 2017 01:56:48 GMT cardstack/orchestrator (warn) Error creating docker network:
+```
+- A pending `serverMiddleware` hook prevents ember-cli shutdown, even from ctrl-c. Frustrating when ember-cli doesn't stop when you ask it to.
