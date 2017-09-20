@@ -80,6 +80,8 @@ The promisified execs actually worked really well I think!
 Ok. We're good! Now I should do an alpha release so that `basic-cardstack` works out of the box. Then I can PR.
 Ooh - I should publish the `cardstack/elasticsearch` docker image, or change it to the published `:dev` one.
 
+Looks like we also need to make sure orchestrator doesn't get required on travis, since it uses node 8 features? I'm pretty sure the cardstack/hub container is using better than node 8.
+
 
 # Random thoughts
 - We should pass the `DEBUG` and `DEBUG_LEVEL` environment variables through into the hub container
