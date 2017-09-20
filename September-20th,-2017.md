@@ -17,7 +17,7 @@ Add readiness/availability to docker-service feature api
 
 Next - in `ember test` in basic-cardstack.
 
-How you bring blockchain stuff - when self-hosting is easy, "blockchain people have been thinking about value exchange for a long time"
+How you bring blockchain stuff - when self-hosting is easy, "blockchain people have been thinking about value exchange for a long time" - this is a real use case, not bullshit
 
 
 
