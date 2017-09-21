@@ -1,4 +1,4 @@
-- Fork ember-cli process to get around broccoli build blocking the main thread.
+- Fork ember-cli process to get around broccoli build blocking the main thread?
 - swap in `util.promisify`
 - make binding to a local hub easy
 - maybe [`dockerfilejs`](https://www.npmjs.com/package/dockerfilejs) for Dockerfile generation?
