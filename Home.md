@@ -1,7 +1,7 @@
 # Overall status
 I'm working on pulling in docker to the CardStack hub. First, just to improve the developer experience, then to add a microservice feature type.
 
-# [[Today's log (9/20/2017)|September 20th, 2017]]
+# [[Today's log (9/21/2017)|September 21st, 2017]]
 
 # High-level upcoming task list
 - [x] `ember serve` spins up a simple hub container for a specific app
@@ -22,6 +22,7 @@ I'm working on pulling in docker to the CardStack hub. First, just to improve th
 # [[Random things to revisit]]
 
 # Past logs
+- [[Tuesday 9/20/17|September 20th, 2017]]
 - [[Tuesday 9/19/17|September 19th, 2017]]
 - [[Monday 9/18/17|September 18th, 2017]]
 - [[Friday 9/15/17|September 15th, 2017]]
