@@ -19,3 +19,13 @@ CMD node /hub/app/node_modules/@cardstack/hub/bin/server.js /hub/app/cardstack/s
 So most of this stuff is basically verbatim, non-dynamic. We can use `dockerfilejs` anyway, because it definitely will be dynamic in the future.
 
 First iteration though, we should just do `docker build .`, and assume the dockerfile is there.
+
+OMG Clarence showed up to the stream.
+
+So we had to switch from `execFile` to `spawn`, to allow us to pipe to stdin.
+
+Whoops, was actually writing to `process.stdin` instead of the child process' stdin.
+
+Whoops, wrote to stdin, but never closed the stream, so docker just sat there waiting for more input. Using `writable.end(chunk)` instead of `writable.write(chunk)` fixes that.
+
+Cool, we're working! I just have to do a little cleanup.
