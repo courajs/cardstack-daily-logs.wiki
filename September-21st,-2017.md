@@ -23,6 +23,5 @@ I'd like at some point to look through the [Docker Knowledgebase](https://succes
 But, anyway, we can work around this in the meantime. Our ember-cli connector just needs to ping after it opens a socket. It should either quickly get a pong if the hub accepted the connection, or the connection will close if docker accepted it and realized the hub hadn't bound the port yet. If the connection closes we can just open a new one and try again.
 
 
-
-# Today's goal
-Figure out why the 
+# Random things
+- What is the `docker run --privileged` flag? It looks like by default containers don't have device privileges, like creating cgroups or mounting filesystems or something. You would need --privileged if you were trying to run the docker engine inside of a container, for example.
