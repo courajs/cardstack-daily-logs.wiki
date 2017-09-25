@@ -1,0 +1,2 @@
+# Random thoughts
+- For locally linked modules, we can run yarn install while building the image. Then we can populate a volume with the contents quickly, then bind the source and mount those populated volumes on top.
