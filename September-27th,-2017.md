@@ -36,10 +36,20 @@ I have to clean up the persisting services stuff I did yesterday on stream. Basi
   - We will require in-repo addons to specify their deps properly
 
 
-## Todo list
+## Persisting services
+This leaves services running, to improve startup time.
 
-- [ ] hub:start/stop commands
-- [ ] Docker as the only startup dependency
+While working on it, I'm hitting an error where the heartbeat stuff can't connect to the port. I'm pretty sure this means the hub crashed while starting up, but I'll need to check.
+
+To check, I'll remove `--rm` from the spawn command, then I can check the logs of the container after.
+
+Yup, "Orchestrator.start is not a function". So rather than just fixing this, I want better feedback that the container crashed. How do I properly check for that from ember-cli?
+
+So, `docker logs` correctly sends stdout of the container to its stdout, and stderr of the container to its stderr - UNLESS you use the `-t` flag in `docker run`.
+
+Ok, we want to get the output of the hub container, event though we'll probably only use it if we notice it's crashed. I think the best way to do this is continue to spawn the `docker run` with `-d` - this will fail early if the image is missing, or the port already bound - then immediately use `docker logs -f` to stream the stdio of the container.
+
+Ok, that worked!
 
 
 
