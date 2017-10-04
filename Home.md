@@ -8,12 +8,11 @@ I'm working on pulling in docker to the CardStack hub. First, just to improve th
 - [x] Set up a heartbeat between ember-cli and the hub, so a crashed or force-quit ember-cli won't leave a dangling hub
 - [x] `ember serve` spins up a simple hub container for a given, basic app
 - [x] get integrated with `master` via feature flag
-- [ ] Locally linked dependencies (no native deps)
+- [ ] Locally linked modules
 - [ ] Add code-generation support across the container boundary
 - [?] `ember serve` just works for a basic app
 - [ ] `ember test` just works for a basic app (including CI)
 - [ ] Run node tests simply in a container
-- [ ] Fix linked modules with native deps
 - [ ] add full support for docker-service plugin features
 - [ ] `createDefaultEnvironment` works with microservices (postgres example)
 - [ ] ensure decent Travis integration
