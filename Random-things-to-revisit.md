@@ -28,3 +28,8 @@
 - In [Dockerfile Best Practices](https://docs.docker.com/engine/userguide/eng-image/dockerfile_best-practices/#avoid-installing-unnecessary-packages), they suggest not installing unneccessary packages, like text editors. Can you mount the entire filesystem of one container into another? This would let you have minimal containers & images, but dive in and inspect them using the tools and programs of a full-featured "dev" or "debugging" image.
 - How does the VOLUME Dockerfile instruction work? Are these different from the ones I've been using? Do they show up with `docker volume ls`? Can I use this for contenta db stuff? Do some manual investigation. https://stackoverflow.com/questions/28510982/dockerfile-understanding-volume-instruction
 - Impact of image strat on the git data source? `.git` would no longer be bound, meaning writes would no longer persist to the host. Good? Bad? We'd need to add some mechanism for specifying binds in development? Or `@cardstack/git` would just need to specify a persistence volume? Maybe that.
+
+# Maintainer love
+A few projects we're relying on seem like the maintainer could use a little help cleaning up some longstanding issues. If we get to a pretty stable place and feel we want to give some time back to supporting packages, these seem like good candidates:
+- [`tar-stream`](https://github.com/mafintosh/tar-stream/issues)
+- [`nssocket`](https://github.com/foreverjs/nssocket/issues)
