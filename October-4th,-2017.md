@@ -18,6 +18,8 @@ Stretch for emberfest - docker build & deploy
 # Tar-fs
 Ed noticed I was tar-ing, then extracting, then re-tarring. That was the easy way code-wise to do it, but obviously isn't computationally efficient. It would've been fine for an initial implementation, but we started hitting some very strange issues. So, I'm gonna read the (fairly short) tar-fs source, and make a more ideal solution.
 
+Alright, ended up with a [pull request to `tar-fs`](https://github.com/mafintosh/tar-fs/pull/65). Basically, we're allowed to pass an existing pack stream to `tar.pack`, which is _almost_ good enough to merge multiple directories and include generated files. The one problem is that it automatically finalizes the stream, meaning we can no longer add anything else to the archive. By just making that an option, we enable all sorts of clever stream munging.
+
 
 # Random thoughts
 - Can you have .dockerignore files in subdirectories? [Nope][recursive-dockerignore]. But while searching, I found some interesting stuff:
