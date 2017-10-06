@@ -14,6 +14,13 @@ Alright, let's make the `hub:build` command do the current build behavior, not a
 
 Alright, the API for providing a command from an ember-cli addon is not super-well documented. Internally it looked like ember-cli is [calling new for any command it finds][calls-new], but I've seen [addons exporting just a POJO, not extending `Command`][export-pojo]. But it turns out, when loading addons, if you export a class it just uses it, but if you export a POJO, it just [uses it to extend `Command`][extend-command].
 
+Under the hood, [`Command#parseArgs`][parse-args] uses [`nopt`](https://github.com/npm/nopt).
+
+Ok, got command running & argument parsing understood. Now, can I stream the docker build output to this.ui somehow, or something?
+
+Ok, let's pull in the module linkage crawling.
+
+
 
 
 [tar-pr]: https://github.com/mafintosh/tar-fs/pull/65
@@ -21,6 +28,8 @@ Alright, the API for providing a command from an ember-cli addon is not super-we
 [calls-new]: https://github.com/ember-cli/ember-cli/blob/73a06c4a839fd3deadcc0f9a0ff736fc5d04bef6/lib/cli/cli.js#L102
 [export-pojo]: https://github.com/seawatts/ember-cli-commands/blob/40e410010af2cd61422017a4c735d9d6d3582ae4/lib/commands/upgrade.js#L5
 [extend-command]: https://github.com/ember-cli/ember-cli/blob/591d72723b6fe9844a171c45be5f6ed541203adc/lib/models/project.js#L476
+[parse-args]: https://github.com/ember-cli/ember-cli/blob/73a06c4a839fd3deadcc0f9a0ff736fc5d04bef6/lib/models/command.js#L540
 
 # Random thoughts
 - ember-cli documentation could really use some love, especially around addon APIs, escpecially around command stuff. There should be explicit documentation about how to add a command from your addon, about the format of `anonymousOptions` and `availableOptions`, etc.
+- addon commands are named in two places - one in the `includedCommands()` hash, and one as the `name` property of the command itself. Are these different? Are they both necessary?
