@@ -1,7 +1,7 @@
 # Overall status
 I'm working on pulling in docker to the CardStack hub. First, just to improve the developer experience, then to add a microservice feature type.
 
-# [[Today's log (10/10/2017)|October 10th, 2017]]
+# [[Today's log (10/11/2017)|October 11th, 2017]]
 
 # High-level upcoming task list
 - [x] `ember serve` spins up a simple hub container for a specific app
