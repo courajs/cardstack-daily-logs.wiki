@@ -14,6 +14,18 @@ Now when you run a container, these ports aren't exposed by default. You have to
 
 The weirdness comes in when you tell docker to expose a port, but the app in the container doesn't actually listen on that port internally (or, perhaps, just takes a while to start up and doesn't listen immediately). If the container isn't listening on port X, I'd expect to get an ECONNREFUSED if I try to connect to port X. Turns out, the docker network proxy actually accepts the connection, so a socket is established. It then realizes the container isn't listening on that port, so it immediately closes the connection. ARGHHH! This is isn't documented ANYWHERE that I could find. So basically, if you're connecting to Docker stuff on your local machine, you have to expect the connection might succeed, but then quickly close, and you have to know that that means the container hasn't (yet) bound the port, and probably try again.
 
+You can test this with `netcat`:
+```
+$ nc localhost 4567    #Exits immediately
+$ echo $?
+1
+$ docker run -d --rm --publish 4567:4567 alpine sleep 100
+82add967d6a875c5b7206d6d0158c0a2502901f0d3070f575f0cd395b81f067e
+$ nc localhost 4567    #Exits immediately
+$ echo $?
+0
+```
+
 I found a few others complaining about this on the forum:
 - https://forums.docker.com/t/port-forwarding-of-exposed-ports-behaves-unexpectedly/15807
 - https://forums.docker.com/t/unbound-container-ports-accept-connections-when-using-expose-container-ports-on-localhost/18081/4
