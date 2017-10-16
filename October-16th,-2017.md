@@ -1,0 +1,1 @@
+Ok, got the the `/codegen` endpoint actually serving stuff. Now to hook it up with broccoli.
