@@ -11,3 +11,11 @@ More advanced users with higher uptime requirements would use a plugin that conn
 ```
 
 So, the broccoli build should just fetch code for the default branch.
+
+I can stick with the same file & nonce stuff, but I feel like I want to know a bit more about broccoli & ember-cli, to see if I feel like there's a better solution.
+
+- Does ember-cli use `mergeTrees` on the output of all addons' `treeForApp/Addon/Vendor`, or maybe instead have a mergeAllFiles thing?
+- How does rebuild/invalidation work? Seems like WatchedDir can cause it.
+- Can multiple builds be running simultaneously? When we write a nonce to a file, does it copy the whole tree to a tmp dir first, so that writing a new nonce shortly after can start another, non-interfering build?
+- What's the relationship between `inputNodes` passed to a Plugin's constructor, and `this.inputPaths` from inside the build function?
+
