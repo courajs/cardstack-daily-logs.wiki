@@ -16,6 +16,12 @@ I can stick with the same file & nonce stuff, but I feel like I want to know a b
 
 - Does ember-cli use `mergeTrees` on the output of all addons' `treeForApp/Addon/Vendor`, or maybe instead have a mergeAllFiles thing?
 - How does rebuild/invalidation work? Seems like WatchedDir can cause it.
+  - It seems the Builder watches directories, when encountering `source` nodes with `watched: true`: https://github.com/broccolijs/broccoli/blob/master/docs/node-api.md#source-nodes
 - Can multiple builds be running simultaneously? When we write a nonce to a file, does it copy the whole tree to a tmp dir first, so that writing a new nonce shortly after can start another, non-interfering build?
+  - Because inputPaths are stable, the only way this is possible is if the whole watched directory is copied to a temporary directory. I should check how broccoli handles change events happening during a build. Also check both broccolijs/broccoli and ember-cli/broccoli-builder.
+  - Looks like any changes during a build just queue a single build to run immediately after the current one finishes: https://github.com/ember-cli/broccoli-sane-watcher/blob/223abaa7b84e8814736cf3ce3babd265a370b07b/index.js#L55
 - What's the relationship between `inputNodes` passed to a Plugin's constructor, and `this.inputPaths` from inside the build function?
-
+  - It seems likely inputPaths is created by the builder, and passed into [`_setup`](https://github.com/broccolijs/broccoli-plugin/blob/f4f2f7365fca1274f6a3beb5573c3691cc95855b/index.js#L92), either once or before every build.
+- When is `Plugin#_setup` called?
+  - Exactly once, before the first build: https://github.com/broccolijs/broccoli/blob/master/docs/node-api.md#transform-nodes
+- Input, output, and cache paths are stable for the lifetime of the Plugin, although emptied before each re-build by default: https://github.com/broccolijs/broccoli-plugin#pluginprototypebuild
