@@ -15,6 +15,7 @@ So, the broccoli build should just fetch code for the default branch.
 I can stick with the same file & nonce stuff, but I feel like I want to know a bit more about broccoli & ember-cli, to see if I feel like there's a better solution.
 
 - Does ember-cli use `mergeTrees` on the output of all addons' `treeForApp/Addon/Vendor`, or maybe instead have a mergeAllFiles thing?
+  - Yep, basically: https://github.com/ember-cli/ember-cli/blob/35536c7c378751a406766e836081aa47971d250b/lib/broccoli/ember-app.js#L1234
 - How does rebuild/invalidation work? Seems like WatchedDir can cause it.
   - It seems the Builder watches directories, when encountering `source` nodes with `watched: true`: https://github.com/broccolijs/broccoli/blob/master/docs/node-api.md#source-nodes
 - Can multiple builds be running simultaneously? When we write a nonce to a file, does it copy the whole tree to a tmp dir first, so that writing a new nonce shortly after can start another, non-interfering build?
