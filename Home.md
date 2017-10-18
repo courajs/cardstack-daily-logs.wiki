@@ -10,8 +10,9 @@ I'm working on pulling in docker to the CardStack hub. First, just to improve th
 - [x] `ember serve` spins up a simple hub container for a given, basic app
 - [x] get integrated with `master` via feature flag
 - [x] Locally linked modules
-- [ ] Add code-generation support across the container boundary
+- [x] Add code-generation support across the container boundary
 - [?] `ember serve` just works for a basic app
+- [ ] `ember test` just works for a basic app (including CI)
 - [ ] `ember test` just works for a basic app (including CI)
 - [ ] Run node tests simply in a container
 - [ ] add full support for docker-service plugin features
