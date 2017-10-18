@@ -9,3 +9,5 @@ So earlier I changed 'ember serve' so it just notices if you don't have the hub 
 So, in either case, I think we should probably check in the middleware hook for a running one. If it's running, use it. If it's not, display a message "starting the hub for you, but it's a little faster if you start it manually beforehand, also you can leave it running then, whereas we'll shut it down when we exit.
 
 Although -- we need a running hub for the build anyway. Is there anything we do that we don't need the hub for? Yes, building the app image. Also, what about totally unrelated ember-cli actions, like `ember generate controller` or something?
+
+Ok, so it's the creation of the `Builder` that causes our `included` hook to fire. Is there anything we do need the hub for that doesn't involve a build? I don't think currently. That'd be a good question for Ed.
