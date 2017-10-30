@@ -29,6 +29,8 @@ I'm working on pulling in docker to the CardStack hub. First, just to improve th
 # [[Random things to revisit]]
 
 # Past logs
+- [[Wednesday 10/18/17|October 18th, 2017]]
+- [[Tuesday 10/17/17|October 17th, 2017]]
 - [[Monday 10/16/17|October 16th, 2017]]
 - [[Saturday 10/14/17|October 14th, 2017]]
 - [[Wednesday 10/11/17|October 11th, 2017]]
