@@ -8,6 +8,7 @@
 - EmberConf talk ideas?
 - Ethereum stuff
 - lerna bootstrap vs yarn workspaces
+- unsuppressible broccoli error?
 
 ## Debug
 - MIT license, fine to fork
