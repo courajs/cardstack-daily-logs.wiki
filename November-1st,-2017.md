@@ -1,7 +1,7 @@
 # Today's threads
-- fork `debug`, so we can add log levels, global config, and a way to output errors that won't stop showing because of the `DEBUG` setting
-- Minimize heartbeat port usage for checking if the hub is up from ember-cli
-- use lerna bootstrap to speed up image builds
+- [ ] fork `debug`, so we can add log levels, global config, and a way to output errors that won't stop showing because of the `DEBUG` setting
+- [x] Minimize heartbeat port usage for checking if the hub is up from ember-cli
+- [ ] use lerna bootstrap to speed up image builds
 
 # Notes
 ## Topics to chat with Ed
@@ -9,6 +9,7 @@
 - Ethereum stuff
 - lerna bootstrap vs yarn workspaces
 - unsuppressible broccoli error?
+
 ### Notes
 Balance of
 - visionary
@@ -23,11 +24,6 @@ Balance of
 - if lerna sees 
 - just replace manual yarn install and link with lerna bootstrap
 - build an app base image
-
-- include actual hub try error in error message
-- don't need pre-emptive check
-- 500 - something broken in your hub
-- not listening, start the hub
 - log expect in auth package
 - debug global config
   - formatters
@@ -37,6 +33,7 @@ Balance of
 - allow changing config after load, like test suite, or if a dep loaded it.
 - node test runner does the pre-load env variable stuff
 - preapre-node-tests
+- Ed may pick up lerna stuff
 
 ## Debug
 - MIT license, fine to fork
