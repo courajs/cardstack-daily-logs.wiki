@@ -1,4 +1,10 @@
 # Notes
+## `debug` thoughts
+
+- warn if someone registers a formatter that conflicts with a `util.format` builtin
+- error if someone registers a channel with `=`,`*`,`,`
+- unit test the `LOGGER_LEVELS` parsing
+
 ## How does `debug` work?
 
 - `debug/node.js` sets a bunch of properties on its exports object, passes that to common, then sets the exports to the result.
@@ -6,6 +12,8 @@
     - gets passed one argument - a debug instance
     - supposedly creates and populates an `inspectOpts` hash on it with the same values as `exports.inspectOpts`
     - surprising to me that it works. Seems like it should actually be replacing the object with the new one before it gets a chance to read the values.
+    - well, the `debug` object it gets is a newly created function, that just has all the exports properties copied into it
+    - now it just seems unneccessary though
   - `log` - function
     - first arg formatting string, other args values
     - uses `util.format`
@@ -15,7 +23,7 @@
     - prefixes with the channel name, and
     - either colors the message and adds the millisecond diff,
     - or just prefixes with the date
-    - uses `this.namespace`, `this.useColor` (boolean, not function) and `this.color`
+    - uses `this.namespace`, `this.diff`, `this.useColor` (boolean, not function) and `this.color`
   - `save` - function - just persists the argument to process.env.DEBUG
   - `load` - function - just returns process.env.DEBUG
   - `useColors` - function
@@ -24,6 +32,51 @@
   - `colors` - array of ints, presumably color codes
   - `inspectOpts` - a hash of options collected (once) from all `debug_*` environment variables
 
-- `debug/common.js` - the main logic. One big function that returns a "debug instance"
+- `debug/common.js` - the main logic. One big function that returns a "debug constructor"
   - receives an `env` value (the exports of `debug/node.js` listed above)
-  - 
+  - returns a function, with a bunch of extra properties set on it (`createDebug`)
+  - sets initial channel patterns([here](https://github.com/visionmedia/debug/blob/285dfe10a5c06d4a86176b54bef2d7591eedaf40/src/common.js#L232))
+  - `createDebug` takes a namespace, and returns a "debug instance"
+  - `createDebug` properties
+    - `debug` - reference to `createDebug`
+    - `default` - reference to `createDebug`
+    - `coerce` - function, just turns errors into strings
+    - `disable` - function, turns off all channels
+    - `enable` - function
+      - parses its string argument
+      - populates `names` and `skips` from the list
+      - iterates over all `instances`, and updates their `enabled` property
+    - `enabled` - function - returns a boolean whether a channel is enabled or not
+    - `humanize` - alias to the `ms` module
+    - It also copies all properties from `env`
+    - `instances` - array of active debug instances
+    - `names` - array of activated namespaces (patterns)
+    - `skips` - array of disabled namespaces
+    - `formatters` - hash of `%` formatters
+    - `selectColor` - function
+      - hashes channel name to deterministically choose a color for each channel
+      - uses the `colors` property from the env
+  - `createDebug` internals
+    - creates a function `debug` - this is the debug instance
+    - `debug` properties
+      - `prevTime` integer timestamp (via closure)
+      - `enabled` - boolean, set once on creation, if the `enable` function is used later, it updates this.
+      - `curr` integer timestamp of this log message
+      - `prev` integer timestamp of the previous log message
+      - `diff` ms since last log message
+      - `namespace` - string - whatever's passed into `createDebug`
+      - `useColors` - boolean - calls `env.useColors()` and saves result
+      - `color` uses `selectColor` to choose a color from `env.colors`
+      - `destroy` - function - removes the instance from `createDebug.instances`
+    - `debug` function internals
+      - early return if `!self.enabled`
+      - calcs new timestamp and diff
+      - if log arg is an Error, coerce it to string
+      - if log arg is an object, unshift '%O' so as to inspect it
+      - apply custom formatters, by splicing the object out, and replacing it into the log arg
+      - call `env.formatArgs` to add colors or times or whatever
+      - call `env.log` to actually output the message
+      - caches properties from various env functions (useColors, color, enabled)
+      - calls `env.init()` with this new debug instance
+      - adds this new instance to `createDebug.instances`
+ 
