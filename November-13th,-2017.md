@@ -4,6 +4,7 @@
 - warn if someone registers a formatter that conflicts with a `util.format` builtin
 - error if someone registers a channel with `=`,`*`,`,`
 - unit test the `LOGGER_LEVELS` parsing
+- can make custom formatting a little easier if we just replace the `%x` with `%s` and replace the arg with the formatter result
 
 ## How does `debug` work?
 
@@ -79,4 +80,22 @@
       - caches properties from various env functions (useColors, color, enabled)
       - calls `env.init()` with this new debug instance
       - adds this new instance to `createDebug.instances`
- 
+
+## How _should_ this thing work?
+### What is the feature list?
+- custom output stream?
+- runs custom formatters
+- runs `util.format`
+- formats the message with
+  - channel name
+  - color?
+  - timestamp?
+  - ms diff?
+- does little work for disabled channels
+- computes enabled channels with the proper combination of app config, environment overrides, explicit overrides
+- parses environment variables
+- accepts application config
+- Doesn't read from process.env on each log message (slow)
+- Format error stacks well (add prefix to every line)
+- chooses a stable color given a channel name
+- all delegate to a globally registered instance
