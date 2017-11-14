@@ -99,3 +99,4 @@
 - Format error stacks well (add prefix to every line)
 - chooses a stable color given a channel name
 - all delegate to a globally registered instance
+- we want disabled logs to be as cheap as possible - because `log.trace` is a thing.
