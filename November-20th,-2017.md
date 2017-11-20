@@ -4,3 +4,6 @@ await expectInfo(/the message/, { allowed: ['trace', 'debug'], count: 2 }, async
   // do thing that causes log message
 });
 ```
+By default,
+- `allowed` is `['trace', 'debug', 'info']`
+- `count` is 1
