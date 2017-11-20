@@ -29,11 +29,10 @@ Implementation stuff
   - If message level is above or equal to our configured level, format the message and send it to stdout
 
 ## Other logger changes
-- Format a _logger_ with a formatter, not globally
-
 - index.js will instantiate global one if necessary
   - then call `.getAPI(versionString)` on it.
   - think about global upgrade case
+- fix the readme
 
 ## Concrete stuff to help with in cardstack.com
 - Polished deployment and monitoring
