@@ -1,0 +1,6 @@
+## Logger expects
+```
+await expectInfo(/the message/, { allowed: ['trace', 'debug'], count: 2 }, async function() {
+  // do thing that causes log message
+});
+```
