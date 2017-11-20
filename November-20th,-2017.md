@@ -16,6 +16,18 @@ We want to call expect on the module instance. How do we react accordingly in th
 - in expect hook, reach into all instances and change state?
 - share a mutable object between the two?
 
+Implementation stuff
+- We always
+  - make no assertions about `log.log`, and send it to stderr
+- In test mode
+  - We always calculate the message, but don't send it to stderr (except `log`)
+  - If it the expected level & matches, we update some assertion state
+  - If it is an allowed level, we ignore it
+  - If it is a disallowed level, we throw an error
+- In non-test mode
+  - If message level is below our configured level, do nothing
+  - If message level is above or equal to our configured level, format the message and send it to stdout
+
 ## Other logger changes
 - Format a _logger_ with a formatter, not globally
 
