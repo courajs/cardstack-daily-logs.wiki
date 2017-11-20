@@ -12,7 +12,7 @@ The options object is optional, you can just pass the message pattern and the fu
 
 We want to call expect on the module instance. How do we react accordingly in the logger instances?
 - Reach out and check state on the global logger?
-- * Go through function on module that will handle the checks, and not actually outputting to stderr.
+- \* Go through function on module that will handle the checks, and not actually outputting to stderr.
 - in expect hook, reach into all instances and change state?
 - share a mutable object between the two?
 
