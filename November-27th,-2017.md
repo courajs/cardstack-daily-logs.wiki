@@ -18,3 +18,23 @@ When that is present, and "http", it means the original client tried accessing v
 
 I guess I'll use nginx.
 
+Welp, I figured out how to get nginx to redirect forwarded http traffic -> https, but serve forwarded https or local http:
+```
+# /etc/nginx/sites-available/rocket-server
+server {
+  listen 80 default_server;
+
+  if ($http_x_forwarded_proto = "http") {
+    return 301 https://$host$request_uri;
+  }
+
+  location / {
+    proxy_pass http://localhost:3000;
+  }
+}
+```
+
+But, I couldn't get the AWS load balancers & security groups configured to actually send traffic properly. So, I'm falling back to directly exposing the instance, and using the recommended (awesome) Caddy server with auto-lets-encrypt.
+
+Nginx is still installed on the box, but disabled. I could re-enable with `sudo systemctl enable nginx`, but I disabled to avoid it fighting with Caddy.
+
