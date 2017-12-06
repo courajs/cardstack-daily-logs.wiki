@@ -34,3 +34,4 @@ Current error: field "user" refers to missing related type "mock-users".
 - Error handling for trying to subscribe to something you're not authorized for
 - Check validity of stored token, or at least clear it in response to an unauthorized response
   - https://github.com/cardstack/cardstack/issues/86
+- Does socket.io have a reliable disconnect event server-side that we can use to clean up state and avoid a memory leak?
