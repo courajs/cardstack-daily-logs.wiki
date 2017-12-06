@@ -32,3 +32,5 @@ Current error: field "user" refers to missing related type "mock-users".
   - Start socket.io server (actually listens on another port)
 - Error handling for trying to subscribe to a non-existant record
 - Error handling for trying to subscribe to something you're not authorized for
+- Check validity of stored token, or at least clear it in response to an unauthorized response
+  - https://github.com/cardstack/cardstack/issues/86
