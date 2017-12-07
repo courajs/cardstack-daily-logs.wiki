@@ -5,6 +5,7 @@ I'm working on pulling in docker to the CardStack hub. First, just to improve th
 
 # In-progress efforts
 - [[Notification module]]
+- [[Custom logger build]]
 
 # High-level upcoming task list
 - [x] `ember serve` spins up a simple hub container for a specific app
