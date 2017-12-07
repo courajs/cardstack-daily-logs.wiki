@@ -3,6 +3,9 @@ I'm working on pulling in docker to the CardStack hub. First, just to improve th
 
 # [[Today's log (11/27/2017)|November 27th, 2017]]
 
+# In-progress efforts
+- [[Notification module]]
+
 # High-level upcoming task list
 - [x] `ember serve` spins up a simple hub container for a specific app
 - [x] Set up a heartbeat between ember-cli and the hub, so a crashed or force-quit ember-cli won't leave a dangling hub
