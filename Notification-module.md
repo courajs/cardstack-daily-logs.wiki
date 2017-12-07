@@ -40,9 +40,16 @@ Current error: field "user" refers to missing related type "mock-users".
 
 ## Walkthrough of indexing with Ed
 ### Questions to answer
+- btw, awesome to open a pull request with some context even if merging immediately. Not like I'm gonna block the merge, so you don't have to leave it open for me, but marking all the commits as related and including that PR comment for context is great.
 - Conceptual overview of ES concepts I need to know? Mappings, etc
 - What should we do if a live queried record is deleted?
 - Should we start with `liveRecord` before moving to `liveQuery`?
 - Can we resolve an arbitrary query to the list of record invalidations to watch for?
 - What cause invalidations currently?
 - What is `cardstack_source`?
+- What were/are `cardstack_references`, and why did you remove them from the internal field check?
+- Why not include the other ones, `cardstack_generation`, `cardstack_pristine`?
+  - https://github.com/cardstack/cardstack/blob/b3a0fa7f5f086d41f02a3800aedfde7c7a4da662/packages/hub/schema/index.js#L149
+- Do both the index and searchers combine for some queries? Or is it always primarily the index or the searchers? Or does any query go through searchers, but ES gives us searching through the index for built-in ES query types?
+- Ah, added the seeds as a data source
+- Controlling branch concept
