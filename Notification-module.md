@@ -35,3 +35,14 @@ Current error: field "user" refers to missing related type "mock-users".
 - Check validity of stored token, or at least clear it in response to an unauthorized response
   - https://github.com/cardstack/cardstack/issues/86
 - Does socket.io have a reliable disconnect event server-side that we can use to clean up state and avoid a memory leak?
+- Controlling branch stuff - some things you specify the branch, some things just come from the main branch. confusing? Maybe users should be the only cross-branch thing? Maybe nothing? Maybe a well-specified list? Just seems frustrating to have some things variable across branches, but others not. But, maybe it's just so hard to vary loaded plugins, sets of middleware, etc. across branches, that we should just encourage having a separate hub running for each branch. Or, just that only data can vary across branches. But since plugin configs are data, this gets fuzzy.
+
+
+## Walkthrough of indexing with Ed
+### Questions to answer
+- Conceptual overview of ES concepts I need to know? Mappings, etc
+- What should we do if a live queried record is deleted?
+- Should we start with `liveRecord` before moving to `liveQuery`?
+- Can we resolve an arbitrary query to the list of record invalidations to watch for?
+- What cause invalidations currently?
+- What is `cardstack_source`?
