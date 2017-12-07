@@ -2,46 +2,45 @@ https://github.com/cardstack/logger
 
 ## Integration
 ### Todo
-- [ ] packages/authentication/cardstack/middleware.js
-- [ ] packages/authentication/index.js
-- [ ] packages/authentication/node-tests/authentication-test.js
-- [ ] packages/drupal-auth/cardstack/authenticator.js
-- [ ] packages/drupal/indexer.js
-- [ ] packages/drupal/lib/document.js
-- [ ] packages/drupal/writer.js
-- [ ] packages/elasticsearch/client.js
-- [ ] packages/elasticsearch/searcher.js
-- [ ] packages/email/messenger.js
-- [ ] packages/ephemeral/service.js
-- [ ] packages/git/indexer.js
-- [ ] packages/git/node-tests/indexer-test.js
-- [ ] packages/git/writer.js
-- [ ] packages/github-auth/cardstack/indexer.js
-- [ ] packages/hub/bin/cardstack-hub.js
-- [ ] packages/hub/code-generators.js
-- [ ] packages/hub/diff-log-formatter.js
-- [ ] packages/hub/docker-container/ember-connection.js
-- [ ] packages/hub/docker-container/orchestrator.js
-- [ ] packages/hub/docker-host/build-image.js
-- [ ] packages/hub/docker-host/hub-connection.js
-- [ ] packages/hub/indexers.js
-- [ ] packages/hub/main.js
-- [ ] packages/hub/middleware-stack.js
-- [ ] packages/hub/plugin-loader.js
-- [ ] packages/hub/schema-loader.js
-- [ ] packages/hub/schema/grant.js
-- [ ] packages/hub/searchers.js
-- [ ] packages/hub/table-log-formatter.js
-- [ ] packages/hub/writers.js
-- [ ] packages/jsonapi/middleware.js
-- [ ] packages/jsonapi/node-tests/middleware-test.js
-- [ ] packages/mock-auth/cardstack/indexer.js
-- [ ] packages/plugin-utils/logger.js
-- [ ] packages/postgresql/indexer.js
-- [ ] packages/postgresql/node-tests/pg-server/postgresql.conf
-- [ ] packages/postgresql/writer.js
-- [ ] packages/test-support-messenger/messenger.js
-- [ ] packages/test-support/prepare-node-tests.js
+- [x] packages/authentication/cardstack/middleware.js
+- [x] packages/authentication/index.js
+- [x] packages/authentication/node-tests/authentication-test.js
+- [x] packages/drupal-auth/cardstack/authenticator.js
+- [x] packages/drupal/indexer.js
+- [x] packages/drupal/lib/document.js
+- [x] packages/drupal/writer.js
+- [x] packages/elasticsearch/client.js
+- [x] packages/elasticsearch/searcher.js
+- [x] packages/email/messenger.js
+- [x] packages/ephemeral/service.js
+- [x] packages/git/indexer.js
+- [x] packages/git/node-tests/indexer-test.js
+- [x] packages/git/writer.js
+- [x] packages/github-auth/cardstack/indexer.js
+- [x] packages/hub/bin/cardstack-hub.js
+- [x] packages/hub/code-generators.js
+- [x] packages/hub/diff-log-formatter.js
+- [x] packages/hub/docker-container/ember-connection.js
+- [x] packages/hub/docker-container/orchestrator.js
+- [x] packages/hub/docker-host/build-image.js
+- [x] packages/hub/docker-host/hub-connection.js
+- [x] packages/hub/indexers.js
+- [x] packages/hub/main.js
+- [x] packages/hub/middleware-stack.js
+- [x] packages/hub/plugin-loader.js
+- [x] packages/hub/schema-loader.js
+- [x] packages/hub/schema/grant.js
+- [x] packages/hub/searchers.js
+- [x] packages/hub/table-log-formatter.js
+- [x] packages/hub/writers.js
+- [x] packages/jsonapi/middleware.js
+- [x] packages/jsonapi/node-tests/middleware-test.js
+- [x] packages/mock-auth/cardstack/indexer.js
+- [x] packages/plugin-utils/logger.js
+- [x] packages/postgresql/indexer.js
+- [x] packages/postgresql/writer.js
+- [x] packages/test-support-messenger/messenger.js
+- [x] packages/test-support/prepare-node-tests.js
 
 
 ### Initial state
