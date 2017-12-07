@@ -2,45 +2,9 @@ https://github.com/cardstack/logger
 
 ## Integration
 ### Todo
-- [x] packages/authentication/cardstack/middleware.js
-- [x] packages/authentication/index.js
-- [x] packages/authentication/node-tests/authentication-test.js
-- [x] packages/drupal-auth/cardstack/authenticator.js
-- [x] packages/drupal/indexer.js
-- [x] packages/drupal/lib/document.js
-- [x] packages/drupal/writer.js
-- [x] packages/elasticsearch/client.js
-- [x] packages/elasticsearch/searcher.js
-- [x] packages/email/messenger.js
-- [x] packages/ephemeral/service.js
-- [x] packages/git/indexer.js
-- [x] packages/git/node-tests/indexer-test.js
-- [x] packages/git/writer.js
-- [x] packages/github-auth/cardstack/indexer.js
-- [x] packages/hub/bin/cardstack-hub.js
-- [x] packages/hub/code-generators.js
-- [x] packages/hub/diff-log-formatter.js
-- [x] packages/hub/docker-container/ember-connection.js
-- [x] packages/hub/docker-container/orchestrator.js
-- [x] packages/hub/docker-host/build-image.js
-- [x] packages/hub/docker-host/hub-connection.js
-- [x] packages/hub/indexers.js
-- [x] packages/hub/main.js
-- [x] packages/hub/middleware-stack.js
-- [x] packages/hub/plugin-loader.js
-- [x] packages/hub/schema-loader.js
-- [x] packages/hub/schema/grant.js
-- [x] packages/hub/searchers.js
-- [x] packages/hub/table-log-formatter.js
-- [x] packages/hub/writers.js
-- [x] packages/jsonapi/middleware.js
-- [x] packages/jsonapi/node-tests/middleware-test.js
-- [x] packages/mock-auth/cardstack/indexer.js
-- [x] packages/plugin-utils/logger.js
-- [x] packages/postgresql/indexer.js
-- [x] packages/postgresql/writer.js
-- [x] packages/test-support-messenger/messenger.js
-- [x] packages/test-support/prepare-node-tests.js
+- [ ] Add eslint config to catch extraneous imports
+- [ ] Fix extraneous imports
+- [ ] Test suite failures for unexpected logging
 
 
 ### Initial state
