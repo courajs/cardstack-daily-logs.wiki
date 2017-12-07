@@ -93,3 +93,4 @@ Current error: field "user" refers to missing related type "mock-users".
   - by sending some sort of object graph to the server
   - create a thread with some initial property
   - send some thread creation command
+- references are how you invalidate embedded records
