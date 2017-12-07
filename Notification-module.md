@@ -53,3 +53,43 @@ Current error: field "user" refers to missing related type "mock-users".
 - Do both the index and searchers combine for some queries? Or is it always primarily the index or the searchers? Or does any query go through searchers, but ES gives us searching through the index for built-in ES query types?
 - Ah, added the seeds as a data source
 - Controlling branch concept
+
+
+## Notes from call with Ed
+- live models package
+- live query has to manage the set of matching records. Either slice and dice a persistent array, or just replace the array and rely on glimmer
+- Have some end-to-end tests (check the models package, current testing infra should handle this)
+- first pass, just any indexer update, refresh all live queries
+- we already have dirtied (_touched) records, can we leverage that at the end of each index update cycle to notify watchers? (Make sure it works well with the bulk updates)
+- per-user model representing their notifications
+- single-model live query
+- set query
+- how do we optimize append-only, thousand-message long threads?
+  - something cursor-based?
+  - subscribe to know when some set would be invalidated, but in response you fetch only new messages, rather than re-fetching the whole set
+- editing messages is just introducing a new message to the thread that says "hey I'm an edit to message 123"
+- live query types
+  - keep the actual query up to date
+  - or, append-only mode, provide some increasing id
+- Should we certify an append-only set, and the server could do optimizations?
+- We should probably just send the whole set of arguments
+- Messages in a thread
+  - Should we expose a relationship endpoint?
+- ES correctness guarantees
+  - realTime - forces a re-index
+  - build refresh=true, just lets you know when the bulk is done
+  - or, all you know is when ES has accepted your thing.
+- Easier to do a smart notifier in the writers, because you have new and old.
+- Virtual models
+  - Indexer - push something into the index
+  - Searcher - 
+- Command/query separation
+  - ping somebody, or "approve" some thing.
+- Live model (client) is actually harder than live query - what do you do when your model is deleted
+- The live query should probably only be monitoring the page you're actually on.
+- Create a thread
+  - by just creating a message with no thread?
+  - by creating a thread first, then creating a thread
+  - by sending some sort of object graph to the server
+  - create a thread with some initial property
+  - send some thread creation command
