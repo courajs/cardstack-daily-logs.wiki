@@ -1,7 +1,7 @@
 # Overall status
 I'm working on pulling in docker to the CardStack hub. First, just to improve the developer experience, then to add a microservice feature type.
 
-# [[Today's log (11/27/2017)|November 27th, 2017]]
+# - [[Monday (12/11/2017|December 11th, 2017]]
 
 # In-progress efforts
 - [[Notification module]]
@@ -32,6 +32,7 @@ I'm working on pulling in docker to the CardStack hub. First, just to improve th
 # [[Random things to revisit]]
 
 # Past logs
+- [[Monday (11/27/2017|November 27th, 2017]]
 - [[Monday (11/20/2017|November 20th, 2017]]
 - [[Monday 11/13/17|November 13th, 2017]]
 - [[Wednesday 11/1/17|November 1st, 2017]]
