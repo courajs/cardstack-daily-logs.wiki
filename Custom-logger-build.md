@@ -2,8 +2,8 @@ https://github.com/cardstack/logger
 
 ## Integration
 ### Todo
-- [ ] Add eslint config to catch extraneous imports
-- [ ] Fix extraneous imports
+- [x] Add eslint config to catch extraneous imports (done by Ed)
+- [x] Fix extraneous imports (done by Ed)
 - [ ] Test suite failures for unexpected logging
 
 
