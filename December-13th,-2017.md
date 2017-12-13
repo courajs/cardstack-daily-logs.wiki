@@ -29,7 +29,10 @@ hub/writers.js:  schemaLoader: 'hub:schema-loader'
 Ed says we could probably do a multi-pass thing to fix this validation. One quick data-source crawl, then validate the schema.
 To find data-sources, I believe all we need is the bootstrap config. Yeah, the `data-sources` content type is in the bootstrap schema: https://github.com/cardstack/cardstack/blob/60f7834d43318538d707ecfd5a221789805869de/packages/hub/bootstrap-schema.js#L128
 
-So, there is "a schema instance". This is an instance of the `Schema` class defined in `hub/schema/index.js`.
-
 The list of "schema types" is hardcoded in `hub/schema-loader.js`, and some services request it via DI as `hub:schema-loader`: https://github.com/cardstack/cardstack/blob/60f7834d43318538d707ecfd5a221789805869de/packages/hub/schema-loader.js#L13
 
+So, there is "a schema instance". This is an instance of the `Schema` class defined in `hub/schema/index.js`.
+
+You can get the new schema resulting from a list of changes with [`Schema#applyChanges()`](https://github.com/cardstack/cardstack/blob/60f7834d43318538d707ecfd5a221789805869de/packages/hub/schema/index.js#L36). This will return itself if no schema changes were made, or a new instance if some of the schema documents were changed.
+
+So, who uses this? We do want to validate schemas when we make them, as a schema with invalid cross-references should never be the canonical schema. But, we want to allow for temporarily invalid schema when we're crawling for all data sources.
