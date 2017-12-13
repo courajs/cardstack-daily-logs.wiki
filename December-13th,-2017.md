@@ -17,7 +17,7 @@ What places use schema-loader#loadFrom, and thus trigger the validation?
 
 ```
 🚀 packages$ git grep hub:schema-loader
-ephemeral/service.js:  schemaLoader: 'hub:schema-loader'
+ephemeral/service.js:  schemaLoader: 'hub:schema-loader'q
 hub/indexers.js:  schemaLoader: 'hub:schema-loader',
 hub/indexers/seeds.js:  schemaLoader: 'hub:schema-loader'
 hub/node-tests/schema-auth-test.js:    loader = new Container(registry).lookup('hub:schema-loader');
@@ -25,3 +25,11 @@ hub/node-tests/schema-validation-test.js:    let loader = container.lookup('hub:
 hub/schema/index.js:  schemaLoader: 'hub:schema-loader'
 hub/writers.js:  schemaLoader: 'hub:schema-loader'
 ```
+
+Ed says we could probably do a multi-pass thing to fix this validation. One quick data-source crawl, then validate the schema.
+To find data-sources, I believe all we need is the bootstrap config. Yeah, the `data-sources` content type is in the bootstrap schema: https://github.com/cardstack/cardstack/blob/60f7834d43318538d707ecfd5a221789805869de/packages/hub/bootstrap-schema.js#L128
+
+So, there is "a schema instance". This is an instance of the `Schema` class defined in `hub/schema/index.js`.
+
+The list of "schema types" is hardcoded in `hub/schema-loader.js`, and some services request it via DI as `hub:schema-loader`: https://github.com/cardstack/cardstack/blob/60f7834d43318538d707ecfd5a221789805869de/packages/hub/schema-loader.js#L13
+
