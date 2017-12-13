@@ -8,3 +8,20 @@ Error: field "user" refers to missing related type "mock-users"
 ```
 
 I found that while the plugin loader loads the mock-auth module, and requires the mock-auth indexer, we're hitting the _updateLoop error before ever instantiating one. This is a problem, because the mock-auth's indexer is what exposes the schema for the mock-users type. It appears it is trying to validate schema, before having crawled all data sources for all schema.
+
+What is the flow? There's `hub/indexers.js`, `hub/schema-loader.js`, `hub/schema/index.js`, `mock-auth/cardstack/indexer.js`
+
+So, if I just comment out the validation, everything works. So, how can we move validation to a place where we collect the entire schema first?
+
+What places use schema-loader#loadFrom, and thus trigger the validation?
+
+```
+🚀 packages$ git grep hub:schema-loader
+ephemeral/service.js:  schemaLoader: 'hub:schema-loader'
+hub/indexers.js:  schemaLoader: 'hub:schema-loader',
+hub/indexers/seeds.js:  schemaLoader: 'hub:schema-loader'
+hub/node-tests/schema-auth-test.js:    loader = new Container(registry).lookup('hub:schema-loader');
+hub/node-tests/schema-validation-test.js:    let loader = container.lookup('hub:schema-loader');
+hub/schema/index.js:  schemaLoader: 'hub:schema-loader'
+hub/writers.js:  schemaLoader: 'hub:schema-loader'
+```
