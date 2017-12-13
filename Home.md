@@ -1,7 +1,7 @@
 # Overall status
 I'm working on pulling in docker to the CardStack hub. First, just to improve the developer experience, then to add a microservice feature type.
 
-# - [[Monday 12/11/2017|December 11th, 2017]]
+# - [[Wednesday 12/13/2017|December 13th, 2017]]
 
 # In-progress efforts
 - [[Notification module]]
