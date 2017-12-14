@@ -36,3 +36,5 @@ So, there is "a schema instance". This is an instance of the `Schema` class defi
 You can get the new schema resulting from a list of changes with [`Schema#applyChanges()`](https://github.com/cardstack/cardstack/blob/60f7834d43318538d707ecfd5a221789805869de/packages/hub/schema/index.js#L36). This will return itself if no schema changes were made, or a new instance if some of the schema documents were changed.
 
 So, who uses this? We do want to validate schemas when we make them, as a schema with invalid cross-references should never be the canonical schema. But, we want to allow for temporarily invalid schema when we're crawling for all data sources.
+
+I did find a workaround - I can just copy all the mock-auth schema, and paste it into the notification dummy app seeds. We will need to fix this kinda thing, but I want to make some progress on the live query stuff, and this issue is actually only popping up because of the dev-only mock auth stuff.
