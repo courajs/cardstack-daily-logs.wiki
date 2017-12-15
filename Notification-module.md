@@ -8,9 +8,8 @@ Got it, just had to work around
 - I think we need anonymous sessions for unauthenticated clients (but, DoS vector?)
 - We don't have read authorization yet, but we should go through the exact same code from json api and the live query system. We don't want two parallel copies of authorization logic.
 - Can we leverage the same invalidation logic we use in the indexing layer to trigger live-query updates?
-
-### Client
 - Because state is per-socket, we can manage subscription ids on either side if we want. I'm leaning client, because that's where the subscription request originates. So, the subscription service can manage a list of monotonically increasing ids.
+- Socket server can do async verification for the query, and respond back with an authorized or an unauthorized. Unauthorized can lead to a warning on the client I guess?
 
 ## Workflow models
 - read and understand the workflow module
