@@ -1,6 +1,6 @@
 # Tasks
 ## Get notification dummy app running
-
+Got it, just had to work around
 
 ## Notification and live-query system
 - We should store live-query state per-client
